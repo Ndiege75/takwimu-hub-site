@@ -1538,37 +1538,39 @@
     });
 
 
-    // SMOOTH SCROLLING FOR NAVIGATION LINKS
+    
+// SMOOTH SCROLLING FOR NAVIGATION LINKS
 
-    document.querySelectorAll('nav a').forEach(anchor => {
+document.querySelectorAll('nav a').forEach(anchor => {
 
-        anchor.addEventListener('click', function(e) {
+    anchor.addEventListener('click', function(e) {
+
+        const targetId = this.getAttribute('href');
+
+        if (targetId.startsWith('#')) {
 
             e.preventDefault();
 
-            const targetId = this.getAttribute('href');
+            const targetElement = document.querySelector(targetId);
 
-            if (targetId.startsWith('#')) {
+            if (targetElement) {
 
-                const targetElement = document.querySelector(targetId);
+                window.scrollTo({
 
-                if (targetElement) {
+                    top: targetElement.offsetTop - 80,
 
-                    window.scrollTo({
+                    behavior: 'smooth'
 
-                        top: targetElement.offsetTop - 80,
-
-                        behavior: 'smooth'
-
-                    });
-
-                }
+                });
 
             }
 
-        });
+        }
 
     });
+
+});
+
     
 </script>
 
