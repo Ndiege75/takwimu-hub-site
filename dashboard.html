@@ -1,0 +1,505 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sales Performance Dashboard | Takwimu Hub</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            margin: 0;
+            background: #F1F8E9;
+            color: #212121;
+        }
+
+        header {
+            background: #2E7D32;
+            color: white;
+            text-align: center;
+            padding: 25px 15px;
+        }
+
+        header h1 {
+            margin: 0 0 8px;
+        }
+
+        nav {
+            background: #388E3C;
+            text-align: center;
+            padding: 15px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            margin: 0 12px;
+        }
+
+        nav a:hover {
+            color: #FFC107;
+        }
+
+        #dashboard {
+            padding: 45px 20px;
+        }
+
+        .dashboard-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .dashboard-header span {
+            color: #388E3C;
+            font-weight: bold;
+            letter-spacing: 2px;
+            font-size: 13px;
+        }
+
+        .dashboard-header h2 {
+            color: #2E7D32;
+            font-size: 2.3em;
+        }
+
+        .dashboard-header p {
+            color: #666;
+        }
+
+        .dashboard-filter {
+            max-width: 1200px;
+            margin: 0 auto 25px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .dashboard-filter select {
+            padding: 10px;
+            border: 1px solid #2E7D32;
+            border-radius: 6px;
+            background: white;
+        }
+
+        .dashboard-filter span {
+            margin-left: auto;
+            color: #777;
+            font-size: 13px;
+        }
+
+        .kpi-container {
+            max-width: 1200px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 18px;
+        }
+
+        .kpi-card {
+            background: white;
+            padding: 22px;
+            border-radius: 12px;
+            border-top: 4px solid #2E7D32;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+        }
+
+        .kpi-card p {
+            color: #666;
+            margin: 0;
+        }
+
+        .kpi-card h3 {
+            color: #2E7D32;
+            font-size: 25px;
+            margin: 15px 0;
+        }
+
+        .kpi-card span {
+            color: #888;
+            font-size: 12px;
+        }
+
+        .dashboard-grid {
+            max-width: 1200px;
+            margin: 25px auto;
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 22px;
+        }
+
+        .chart-card {
+            background: white;
+            padding: 22px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+            min-width: 0;
+        }
+
+        .chart-card h3 {
+            color: #2E7D32;
+            margin-bottom: 20px;
+        }
+
+        .chart-card canvas {
+            max-height: 300px;
+        }
+
+        .dashboard-note {
+            text-align: center;
+            color: #777;
+            font-size: 13px;
+            margin-top: 25px;
+        }
+
+        .back-home {
+            display: inline-block;
+            background: #2E7D32;
+            color: white;
+            text-decoration: none;
+            padding: 12px 22px;
+            border-radius: 6px;
+            margin-top: 15px;
+        }
+
+        .back-home:hover {
+            background: #1B5E20;
+        }
+
+        footer {
+            background: #2E7D32;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 30px;
+        }
+
+        @media(max-width: 700px) {
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .dashboard-header h2 {
+                font-size: 1.8em;
+            }
+
+            nav a {
+                display: inline-block;
+                margin: 7px;
+            }
+
+            .dashboard-filter span {
+                margin-left: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Takwimu Hub</h1>
+    <p>Business Intelligence & Analytics</p>
+</header>
+
+<nav>
+    <a href="index.html">Home</a>
+    <a href="index.html#services">Services</a>
+    <a href="index.html#portfolio">Portfolio</a>
+    <a href="index.html#contact">Contact</a>
+</nav>
+
+<section id="dashboard">
+
+    <div class="dashboard-header">
+        <span>TAKWIMU HUB | BUSINESS INTELLIGENCE</span>
+        <h2>Sales Performance Dashboard</h2>
+        <p>Monitor revenue, orders and business performance through interactive analytics.</p>
+        <a href="index.html" class="back-home">← Back to Homepage</a>
+    </div>
+
+    <div class="dashboard-filter">
+        <label for="salesPeriod">Select Period:</label>
+
+        <select id="salesPeriod">
+            <option value="all">Full Year</option>
+            <option value="first">January - June</option>
+            <option value="second">July - December</option>
+        </select>
+
+        <span>Illustrative sample data</span>
+    </div>
+
+    <div class="kpi-container">
+
+        <div class="kpi-card">
+            <p>Total Revenue</p>
+            <h3 id="totalRevenue">KES 0</h3>
+            <span>Sales generated</span>
+        </div>
+
+        <div class="kpi-card">
+            <p>Total Orders</p>
+            <h3 id="totalOrders">0</h3>
+            <span>Orders processed</span>
+        </div>
+
+        <div class="kpi-card">
+            <p>Average Order Value</p>
+            <h3 id="averageOrder">KES 0</h3>
+            <span>Revenue per order</span>
+        </div>
+
+        <div class="kpi-card">
+            <p>Sales Growth</p>
+            <h3 id="salesGrowth">N/A</h3>
+            <span id="growthDescription">No comparison period</span>
+        </div>
+
+    </div>
+
+    <div class="dashboard-grid">
+
+        <div class="chart-card">
+            <h3>Monthly Sales Trend</h3>
+            <canvas id="monthlySalesChart"></canvas>
+        </div>
+
+        <div class="chart-card">
+            <h3>Sales by Product</h3>
+            <canvas id="productSalesChart"></canvas>
+        </div>
+
+        <div class="chart-card">
+            <h3>Sales by Region</h3>
+            <canvas id="regionSalesChart"></canvas>
+        </div>
+
+        <div class="chart-card">
+            <h3>Order Distribution</h3>
+            <canvas id="orderDistributionChart"></canvas>
+        </div>
+
+    </div>
+
+    <p class="dashboard-note">
+        Note: All figures displayed are illustrative and are not actual client sales records.
+    </p>
+
+</section>
+
+<footer>
+    &copy; 2026 Takwimu Hub. All Rights Reserved.
+</footer>
+
+<script>
+    // SAMPLE DASHBOARD DATA
+
+    const months = [
+        "Jan", "Feb", "Mar", "Apr", "May", "Jun",
+        "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"
+    ];
+
+    const monthlyRevenue = [
+        120000, 145000, 160000, 135000,
+        180000, 210000, 195000, 230000,
+        250000, 220000, 280000, 320000
+    ];
+
+    const monthlyOrders = [
+        120, 135, 150, 130, 170, 190,
+        180, 210, 225, 205, 250, 280
+    ];
+
+    const products = [
+        "Electronics", "Clothing", "Food",
+        "Beauty", "Household"
+    ];
+
+    const productRevenue = [
+        650000, 420000, 380000, 290000, 200000
+    ];
+
+    const regions = [
+        "Nairobi", "Mombasa", "Kisumu", "Nakuru", "Eldoret"
+    ];
+
+    const regionalRevenue = [
+        650000, 420000, 310000, 250000, 180000
+    ];
+
+    let monthlyChart;
+    let productChart;
+    let regionChart;
+    let orderChart;
+
+    // CREATE THE CHARTS
+
+    function initializeDashboard() {
+
+        monthlyChart = new Chart(
+            document.getElementById("monthlySalesChart"),
+            {
+                type: "line",
+                data: {
+                    labels: months,
+                    datasets: [{
+                        label: "Revenue (KES)",
+                        data: monthlyRevenue,
+                        borderColor: "#2E7D32",
+                        backgroundColor: "rgba(46,125,50,0.15)",
+                        fill: true,
+                        tension: 0.4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: true
+                }
+            }
+        );
+
+        productChart = new Chart(
+            document.getElementById("productSalesChart"),
+            {
+                type: "bar",
+                data: {
+                    labels: products,
+                    datasets: [{
+                        label: "Revenue (KES)",
+                        data: productRevenue,
+                        backgroundColor: "#388E3C"
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: { display: false }
+                    }
+                }
+            }
+        );
+
+        regionChart = new Chart(
+            document.getElementById("regionSalesChart"),
+            {
+                type: "bar",
+                data: {
+                    labels: regions,
+                    datasets: [{
+                        label: "Revenue (KES)",
+                        data: regionalRevenue,
+                        backgroundColor: "#66BB6A"
+                    }]
+                },
+                options: {
+                    indexAxis: "y",
+                    responsive: true
+                }
+            }
+        );
+
+        orderChart = new Chart(
+            document.getElementById("orderDistributionChart"),
+            {
+                type: "doughnut",
+                data: {
+                    labels: ["Completed", "Pending", "Cancelled"],
+                    datasets: [{
+                        data: [750, 120, 65],
+                        backgroundColor: [
+                            "#2E7D32",
+                            "#FFC107",
+                            "#E57373"
+                        ]
+                    }]
+                },
+                options: {
+                    responsive: true
+                }
+            }
+        );
+
+        updateDashboard("all");
+    }
+
+    // UPDATE KPIs AND MONTHLY CHART
+
+    function updateDashboard(period) {
+
+        let start = 0;
+        let end = 12;
+
+        if (period === "first") {
+            end = 6;
+        } else if (period === "second") {
+            start = 6;
+        }
+
+        const revenue = monthlyRevenue.slice(start, end);
+        const orders = monthlyOrders.slice(start, end);
+        const labels = months.slice(start, end);
+
+        const totalRevenue = revenue.reduce((a, b) => a + b, 0);
+        const totalOrders = orders.reduce((a, b) => a + b, 0);
+
+        const average = totalOrders
+            ? totalRevenue / totalOrders
+            : 0;
+
+        let growthText = "N/A";
+        let growthDescription = "No comparison period";
+
+        if (period === "second") {
+            const previous = monthlyRevenue
+                .slice(0, 6)
+                .reduce((a, b) => a + b, 0);
+
+            const growth = ((totalRevenue - previous) / previous) * 100;
+
+            growthText = (growth >= 0 ? "+" : "") +
+                growth.toFixed(1) + "%";
+
+            growthDescription = "Compared with January - June";
+        }
+
+        document.getElementById("totalRevenue").textContent =
+            "KES " + totalRevenue.toLocaleString("en-KE");
+
+        document.getElementById("totalOrders").textContent =
+            totalOrders.toLocaleString("en-KE");
+
+        document.getElementById("averageOrder").textContent =
+            "KES " + Math.round(average).toLocaleString("en-KE");
+
+        document.getElementById("salesGrowth").textContent = growthText;
+
+        document.getElementById("growthDescription").textContent =
+            growthDescription;
+
+        monthlyChart.data.labels = labels;
+        monthlyChart.data.datasets[0].data = revenue;
+        monthlyChart.update();
+    }
+
+    // PERIOD FILTER
+
+    document.getElementById("salesPeriod")
+        .addEventListener("change", function() {
+            updateDashboard(this.value);
+        });
+
+    // START DASHBOARD
+
+    initializeDashboard();
+</script>
+
+</body>
+</html>
