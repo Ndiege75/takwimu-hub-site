@@ -4,9 +4,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sales Performance Dashboard | Takwimu Hub</title>
 
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <title>FIFA World Cup Dashboard | Takwimu Hub</title>
 
     <style>
         * {
@@ -31,6 +30,10 @@
             margin: 0 0 8px;
         }
 
+        header p {
+            margin: 0;
+        }
+
         nav {
             background: #388E3C;
             text-align: center;
@@ -42,6 +45,7 @@
             text-decoration: none;
             font-weight: bold;
             margin: 0 12px;
+            transition: color 0.3s;
         }
 
         nav a:hover {
@@ -67,96 +71,12 @@
         .dashboard-header h2 {
             color: #2E7D32;
             font-size: 2.3em;
+            margin: 15px 0;
         }
 
         .dashboard-header p {
             color: #666;
-        }
-
-        .dashboard-filter {
-            max-width: 1200px;
-            margin: 0 auto 25px;
-            display: flex;
-            align-items: center;
-            gap: 15px;
-            flex-wrap: wrap;
-        }
-
-        .dashboard-filter select {
-            padding: 10px;
-            border: 1px solid #2E7D32;
-            border-radius: 6px;
-            background: white;
-        }
-
-        .dashboard-filter span {
-            margin-left: auto;
-            color: #777;
-            font-size: 13px;
-        }
-
-        .kpi-container {
-            max-width: 1200px;
-            margin: auto;
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 18px;
-        }
-
-        .kpi-card {
-            background: white;
-            padding: 22px;
-            border-radius: 12px;
-            border-top: 4px solid #2E7D32;
-            box-shadow: 0 3px 12px rgba(0,0,0,0.07);
-        }
-
-        .kpi-card p {
-            color: #666;
-            margin: 0;
-        }
-
-        .kpi-card h3 {
-            color: #2E7D32;
-            font-size: 25px;
-            margin: 15px 0;
-        }
-
-        .kpi-card span {
-            color: #888;
-            font-size: 12px;
-        }
-
-        .dashboard-grid {
-            max-width: 1200px;
-            margin: 25px auto;
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 22px;
-        }
-
-        .chart-card {
-            background: white;
-            padding: 22px;
-            border-radius: 12px;
-            box-shadow: 0 3px 12px rgba(0,0,0,0.07);
-            min-width: 0;
-        }
-
-        .chart-card h3 {
-            color: #2E7D32;
-            margin-bottom: 20px;
-        }
-
-        .chart-card canvas {
-            max-height: 300px;
-        }
-
-        .dashboard-note {
-            text-align: center;
-            color: #777;
-            font-size: 13px;
-            margin-top: 25px;
+            line-height: 1.6;
         }
 
         .back-home {
@@ -167,10 +87,54 @@
             padding: 12px 22px;
             border-radius: 6px;
             margin-top: 15px;
+            transition: background 0.3s;
         }
 
         .back-home:hover {
             background: #1B5E20;
+        }
+
+        /* TABLEAU DASHBOARD CONTAINER */
+
+        .tableau-section {
+            max-width: 1300px;
+            margin: auto;
+            padding: 10px 0 35px;
+        }
+
+        .tableau-card {
+            background: white;
+            padding: 15px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            overflow: hidden;
+        }
+
+        .tableau-card h3 {
+            color: #2E7D32;
+            text-align: center;
+            margin: 10px 0 20px;
+        }
+
+        .tableauPlaceholder {
+            width: 100%;
+            position: relative;
+        }
+
+        .tableauPlaceholder img {
+            width: 100%;
+        }
+
+        .tableauPlaceholder object {
+            width: 100%;
+        }
+
+        .dashboard-note {
+            text-align: center;
+            color: #777;
+            font-size: 13px;
+            margin-top: 25px;
+            line-height: 1.6;
         }
 
         footer {
@@ -182,8 +146,9 @@
         }
 
         @media(max-width: 700px) {
-            .dashboard-grid {
-                grid-template-columns: 1fr;
+
+            #dashboard {
+                padding: 30px 10px;
             }
 
             .dashboard-header h2 {
@@ -195,8 +160,8 @@
                 margin: 7px;
             }
 
-            .dashboard-filter span {
-                margin-left: 0;
+            .tableau-card {
+                padding: 5px;
             }
         }
     </style>
@@ -219,78 +184,85 @@
 <section id="dashboard">
 
     <div class="dashboard-header">
+
         <span>TAKWIMU HUB | BUSINESS INTELLIGENCE</span>
-        <h2>Sales Performance Dashboard</h2>
-        <p>Monitor revenue, orders and business performance through interactive analytics.</p>
-        <a href="index.html" class="back-home">← Back to Homepage</a>
-    </div>
 
-    <div class="dashboard-filter">
-        <label for="salesPeriod">Select Period:</label>
+        <h2>FIFA World Cup Analytics Dashboard</h2>
 
-        <select id="salesPeriod">
-            <option value="all">Full Year</option>
-            <option value="first">January - June</option>
-            <option value="second">July - December</option>
-        </select>
+        <p>
+            Explore FIFA World Cup data through interactive
+            visualisations, trends and analytical insights.
+        </p>
 
-        <span>Illustrative sample data</span>
-    </div>
-
-    <div class="kpi-container">
-
-        <div class="kpi-card">
-            <p>Total Revenue</p>
-            <h3 id="totalRevenue">KES 0</h3>
-            <span>Sales generated</span>
-        </div>
-
-        <div class="kpi-card">
-            <p>Total Orders</p>
-            <h3 id="totalOrders">0</h3>
-            <span>Orders processed</span>
-        </div>
-
-        <div class="kpi-card">
-            <p>Average Order Value</p>
-            <h3 id="averageOrder">KES 0</h3>
-            <span>Revenue per order</span>
-        </div>
-
-        <div class="kpi-card">
-            <p>Sales Growth</p>
-            <h3 id="salesGrowth">N/A</h3>
-            <span id="growthDescription">No comparison period</span>
-        </div>
+        <a href="index.html" class="back-home">
+            &#8592; Back to Homepage
+        </a>
 
     </div>
 
-    <div class="dashboard-grid">
+    <div class="tableau-section">
 
-        <div class="chart-card">
-            <h3>Monthly Sales Trend</h3>
-            <canvas id="monthlySalesChart"></canvas>
-        </div>
+        <div class="tableau-card">
 
-        <div class="chart-card">
-            <h3>Sales by Product</h3>
-            <canvas id="productSalesChart"></canvas>
-        </div>
+            <h3>Interactive FIFA World Cup Dashboard</h3>
 
-        <div class="chart-card">
-            <h3>Sales by Region</h3>
-            <canvas id="regionSalesChart"></canvas>
-        </div>
+            <div
+                class="tableauPlaceholder"
+                id="viz1796211562675"
+            >
 
-        <div class="chart-card">
-            <h3>Order Distribution</h3>
-            <canvas id="orderDistributionChart"></canvas>
+                <noscript>
+                    <a href="https://public.tableau.com/views/FIFA_WorldCup_Dashboard/Dashboard1">
+                        <img
+                            alt="FIFA World Cup Dashboard"
+                            src="https://public.tableau.com/static/images/FI/FIFA_WorldCup_Dashboard/Dashboard1/1_rss.png"
+                        >
+                    </a>
+                </noscript>
+
+                <object class="tableauViz" style="display:none;">
+
+                    <param name="host_url"
+                        value="https%3A%2F%2Fpublic.tableau.com/">
+
+                    <param name="embed_code_version" value="3">
+
+                    <param name="site_root" value="">
+
+                    <param name="name"
+                        value="FIFA_WorldCup_Dashboard/Dashboard1">
+
+                    <param name="tabs" value="no">
+
+                    <param name="toolbar" value="yes">
+
+                    <param name="static_image"
+                        value="https://public.tableau.com/static/images/FI/FIFA_WorldCup_Dashboard/Dashboard1/1.png">
+
+                    <param name="animate_transition" value="yes">
+
+                    <param name="display_static_image" value="yes">
+
+                    <param name="display_spinner" value="yes">
+
+                    <param name="display_overlay" value="yes">
+
+                    <param name="display_count" value="yes">
+
+                    <param name="language" value="en-US">
+
+                </object>
+
+            </div>
+
         </div>
 
     </div>
 
     <p class="dashboard-note">
-        Note: All figures displayed are illustrative and are actual client sales records.
+        Powered by Tableau Public | Takwimu Hub
+        <br>
+        Explore the dashboard using its interactive filters and controls.
     </p>
 
 </section>
@@ -299,206 +271,46 @@
     &copy; 2026 Takwimu Hub. All Rights Reserved.
 </footer>
 
-<script>
-    // SAMPLE DASHBOARD DATA
+<script type="text/javascript">
 
-    const months = [
-        "Jan", "Feb", "Mar", "Apr", "May", "Jun",
-        "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"
-    ];
+    // TABLEAU DASHBOARD EMBEDDING
 
-    const monthlyRevenue = [
-        120000, 145000, 160000, 135000,
-        180000, 210000, 195000, 230000,
-        250000, 220000, 280000, 320000
-    ];
+    function loadTableauDashboard() {
 
-    const monthlyOrders = [
-        120, 135, 150, 130, 170, 190,
-        180, 210, 225, 205, 250, 280
-    ];
-
-    const products = [
-        "Electronics", "Clothing", "Food",
-        "Beauty", "Household"
-    ];
-
-    const productRevenue = [
-        650000, 420000, 380000, 290000, 200000
-    ];
-
-    const regions = [
-        "Nairobi", "Mombasa", "Kisumu", "Nakuru", "Eldoret"
-    ];
-
-    const regionalRevenue = [
-        650000, 420000, 310000, 250000, 180000
-    ];
-
-    let monthlyChart;
-    let productChart;
-    let regionChart;
-    let orderChart;
-
-    // CREATE THE CHARTS
-
-    function initializeDashboard() {
-
-        monthlyChart = new Chart(
-            document.getElementById("monthlySalesChart"),
-            {
-                type: "line",
-                data: {
-                    labels: months,
-                    datasets: [{
-                        label: "Revenue (KES)",
-                        data: monthlyRevenue,
-                        borderColor: "#2E7D32",
-                        backgroundColor: "rgba(46,125,50,0.15)",
-                        fill: true,
-                        tension: 0.4
-                    }]
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: true
-                }
-            }
+        const divElement = document.getElementById(
+            'viz1796211562675'
         );
 
-        productChart = new Chart(
-            document.getElementById("productSalesChart"),
-            {
-                type: "bar",
-                data: {
-                    labels: products,
-                    datasets: [{
-                        label: "Revenue (KES)",
-                        data: productRevenue,
-                        backgroundColor: "#388E3C"
-                    }]
-                },
-                options: {
-                    responsive: true,
-                    plugins: {
-                        legend: { display: false }
-                    }
-                }
-            }
-        );
+        if (!divElement) return;
 
-        regionChart = new Chart(
-            document.getElementById("regionSalesChart"),
-            {
-                type: "bar",
-                data: {
-                    labels: regions,
-                    datasets: [{
-                        label: "Revenue (KES)",
-                        data: regionalRevenue,
-                        backgroundColor: "#66BB6A"
-                    }]
-                },
-                options: {
-                    indexAxis: "y",
-                    responsive: true
-                }
-            }
-        );
+        const vizElement = divElement.getElementsByTagName(
+            'object'
+        )[0];
 
-        orderChart = new Chart(
-            document.getElementById("orderDistributionChart"),
-            {
-                type: "doughnut",
-                data: {
-                    labels: ["Completed", "Pending", "Cancelled"],
-                    datasets: [{
-                        data: [750, 120, 65],
-                        backgroundColor: [
-                            "#2E7D32",
-                            "#FFC107",
-                            "#E57373"
-                        ]
-                    }]
-                },
-                options: {
-                    responsive: true
-                }
-            }
-        );
+        if (!vizElement) return;
 
-        updateDashboard("all");
+        const screenWidth = divElement.offsetWidth;
+
+        vizElement.style.width = '100%';
+
+        vizElement.style.height =
+            screenWidth > 800 ? '927px' : '1200px';
+
+        const scriptElement = document.createElement('script');
+
+        scriptElement.src =
+            'https://public.tableau.com/javascripts/api/viz_v1.js';
+
+        scriptElement.async = true;
+
+        vizElement.parentNode.insertBefore(
+            scriptElement,
+            vizElement
+        );
     }
 
-    // UPDATE KPIs AND MONTHLY CHART
+    window.addEventListener('load', loadTableauDashboard);
 
-    function updateDashboard(period) {
-
-        let start = 0;
-        let end = 12;
-
-        if (period === "first") {
-            end = 6;
-        } else if (period === "second") {
-            start = 6;
-        }
-
-        const revenue = monthlyRevenue.slice(start, end);
-        const orders = monthlyOrders.slice(start, end);
-        const labels = months.slice(start, end);
-
-        const totalRevenue = revenue.reduce((a, b) => a + b, 0);
-        const totalOrders = orders.reduce((a, b) => a + b, 0);
-
-        const average = totalOrders
-            ? totalRevenue / totalOrders
-            : 0;
-
-        let growthText = "N/A";
-        let growthDescription = "No comparison period";
-
-        if (period === "second") {
-            const previous = monthlyRevenue
-                .slice(0, 6)
-                .reduce((a, b) => a + b, 0);
-
-            const growth = ((totalRevenue - previous) / previous) * 100;
-
-            growthText = (growth >= 0 ? "+" : "") +
-                growth.toFixed(1) + "%";
-
-            growthDescription = "Compared with January - June";
-        }
-
-        document.getElementById("totalRevenue").textContent =
-            "KES " + totalRevenue.toLocaleString("en-KE");
-
-        document.getElementById("totalOrders").textContent =
-            totalOrders.toLocaleString("en-KE");
-
-        document.getElementById("averageOrder").textContent =
-            "KES " + Math.round(average).toLocaleString("en-KE");
-
-        document.getElementById("salesGrowth").textContent = growthText;
-
-        document.getElementById("growthDescription").textContent =
-            growthDescription;
-
-        monthlyChart.data.labels = labels;
-        monthlyChart.data.datasets[0].data = revenue;
-        monthlyChart.update();
-    }
-
-    // PERIOD FILTER
-
-    document.getElementById("salesPeriod")
-        .addEventListener("change", function() {
-            updateDashboard(this.value);
-        });
-
-    // START DASHBOARD
-
-    initializeDashboard();
 </script>
 
 </body>
