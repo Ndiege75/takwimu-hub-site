@@ -1,50 +1,70 @@
-
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>FIFA World Cup Dashboard | Takwimu Hub</title>
+    <title>Analytics Dashboard | Takwimu Hub</title>
+
+    <meta name="description"
+        content="Explore interactive FIFA World Cup and CO2 emissions analytics dashboards by Takwimu Hub.">
 
     <style>
+
+        /* GENERAL STYLING */
+
         * {
+            margin: 0;
+            padding: 0;
             box-sizing: border-box;
         }
 
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
-            font-family: 'Segoe UI', sans-serif;
-            margin: 0;
+            font-family: 'Segoe UI', Arial, sans-serif;
             background: #F1F8E9;
             color: #212121;
+            line-height: 1.6;
         }
+
+        /* HEADER */
 
         header {
             background: #2E7D32;
             color: white;
             text-align: center;
-            padding: 25px 15px;
+            padding: 28px 15px;
         }
 
         header h1 {
-            margin: 0 0 8px;
+            font-size: 30px;
+            margin-bottom: 5px;
         }
 
         header p {
-            margin: 0;
+            font-size: 15px;
         }
+
+        /* NAVIGATION */
 
         nav {
             background: #388E3C;
-            text-align: center;
             padding: 15px;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
         }
 
         nav a {
             color: white;
             text-decoration: none;
-            font-weight: bold;
-            margin: 0 12px;
+            font-weight: 600;
+            margin: 0 13px;
             transition: color 0.3s;
         }
 
@@ -52,173 +72,249 @@
             color: #FFC107;
         }
 
-        #dashboard {
-            padding: 45px 20px;
-        }
+        /* MAIN INTRODUCTION */
 
-        .dashboard-header {
+        .dashboard-intro {
             text-align: center;
-            margin-bottom: 30px;
+            padding: 55px 20px 35px;
         }
 
-        .dashboard-header span {
+        .dashboard-intro span {
             color: #388E3C;
             font-weight: bold;
             letter-spacing: 2px;
             font-size: 13px;
         }
 
-        .dashboard-header h2 {
+        .dashboard-intro h2 {
             color: #2E7D32;
-            font-size: 2.3em;
+            font-size: 36px;
             margin: 15px 0;
         }
 
-        .dashboard-header p {
-            color: #666;
-            line-height: 1.6;
-        }
-
-        .back-home {
-            display: inline-block;
-            background: #2E7D32;
-            color: white;
-            text-decoration: none;
-            padding: 12px 22px;
-            border-radius: 6px;
-            margin-top: 15px;
-            transition: background 0.3s;
-        }
-
-        .back-home:hover {
-            background: #1B5E20;
-        }
-
-        /* TABLEAU DASHBOARD CONTAINER */
-
-        .tableau-section {
-            max-width: 1300px;
+        .dashboard-intro p {
+            max-width: 750px;
             margin: auto;
-            padding: 10px 0 35px;
+            color: #666;
+        }
+
+        /* DASHBOARD COLLECTION */
+
+        .dashboard-section {
+            max-width: 1350px;
+            margin: auto;
+            padding: 20px 25px 45px;
         }
 
         .tableau-card {
             background: white;
-            padding: 15px;
+            margin-bottom: 50px;
+            padding: 25px;
             border-radius: 12px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            box-shadow: 0 4px 18px rgba(0,0,0,0.08);
             overflow: hidden;
         }
 
         .tableau-card h3 {
             color: #2E7D32;
+            font-size: 25px;
             text-align: center;
-            margin: 10px 0 20px;
+            margin-bottom: 10px;
         }
+
+        .tableau-description {
+            text-align: center;
+            color: #666;
+            margin-bottom: 25px;
+            font-size: 15px;
+        }
+
+        /* TABLEAU EMBEDDING */
 
         .tableauPlaceholder {
             width: 100%;
             position: relative;
+            margin: auto;
         }
 
         .tableauPlaceholder img {
             width: 100%;
         }
 
-        .tableauPlaceholder object {
-            width: 100%;
-        }
+        /* DASHBOARD FOOTER NOTE */
 
         .dashboard-note {
             text-align: center;
             color: #777;
             font-size: 13px;
-            margin-top: 25px;
-            line-height: 1.6;
+            margin: 20px auto;
+            max-width: 800px;
         }
+
+        /* HOMEPAGE BUTTON */
+
+        .home-button {
+            display: inline-block;
+            background: #2E7D32;
+            color: white;
+            text-decoration: none;
+            padding: 12px 25px;
+            border-radius: 6px;
+            margin-top: 22px;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+
+        .home-button:hover {
+            background: #1B5E20;
+        }
+
+        /* FOOTER */
 
         footer {
             background: #2E7D32;
             color: white;
             text-align: center;
-            padding: 20px;
+            padding: 25px 15px;
             margin-top: 30px;
         }
 
-        @media(max-width: 700px) {
+        footer p {
+            margin: 5px 0;
+        }
 
-            #dashboard {
-                padding: 30px 10px;
+        /* RESPONSIVE DESIGN */
+
+        @media (max-width: 768px) {
+
+            header h1 {
+                font-size: 25px;
             }
 
-            .dashboard-header h2 {
-                font-size: 1.8em;
+            nav {
+                padding: 12px 5px;
             }
 
             nav a {
                 display: inline-block;
-                margin: 7px;
+                margin: 6px 8px;
+                font-size: 13px;
+            }
+
+            .dashboard-intro {
+                padding: 35px 15px;
+            }
+
+            .dashboard-intro h2 {
+                font-size: 27px;
+            }
+
+            .dashboard-section {
+                padding: 10px;
             }
 
             .tableau-card {
-                padding: 5px;
+                padding: 12px 8px;
+                margin-bottom: 30px;
+            }
+
+            .tableau-card h3 {
+                font-size: 20px;
             }
         }
+
     </style>
+
 </head>
 
 <body>
 
-<header>
-    <h1>Takwimu Hub</h1>
-    <p>Business Intelligence & Analytics</p>
-</header>
+    <!-- HEADER -->
 
-<nav>
-    <a href="index.html">Home</a>
-    <a href="index.html#services">Services</a>
-    <a href="index.html#portfolio">Portfolio</a>
-    <a href="index.html#contact">Contact</a>
-</nav>
+    <header>
 
-<section id="dashboard">
+        <h1>Takwimu Hub</h1>
 
-    <div class="dashboard-header">
+        <p>Empowering Africa with Insightful Data Solutions</p>
 
-        <span>TAKWIMU HUB | BUSINESS INTELLIGENCE</span>
+    </header>
 
-        <h2>FIFA World Cup Analytics Dashboard</h2>
+
+    <!-- NAVIGATION -->
+
+    <nav>
+
+        <a href="index.html">Home</a>
+
+        <a href="index.html#services">Services</a>
+
+        <a href="index.html#portfolio">Portfolio</a>
+
+        <a href="index.html#contact">Contact</a>
+
+    </nav>
+
+
+    <!-- INTRODUCTION -->
+
+    <section class="dashboard-intro">
+
+        <span>TAKWIMU HUB | DATA ANALYTICS & BUSINESS INTELLIGENCE</span>
+
+        <h2>Interactive Analytics Dashboard</h2>
 
         <p>
-            Explore FIFA World Cup data through interactive
-            visualisations, trends and analytical insights.
+            Explore data-driven insights through interactive visualisations
+            developed using Tableau. Discover trends, patterns and
+            meaningful information across different areas of analysis.
         </p>
 
-        <a href="index.html" class="back-home">
+        <a href="index.html" class="home-button">
             &#8592; Back to Homepage
         </a>
 
-    </div>
+    </section>
 
-    <div class="tableau-section">
 
-        <div class="tableau-card">
+    <!-- DASHBOARD COLLECTION -->
 
-            <h3>Interactive FIFA World Cup Dashboard</h3>
+    <main class="dashboard-section">
+
+
+        <!-- DASHBOARD 1: FIFA WORLD CUP -->
+
+        <section class="tableau-card">
+
+            <h3>FIFA World Cup Analytics Dashboard</h3>
+
+            <p class="tableau-description">
+
+                Explore FIFA World Cup data through interactive
+                visualisations and analytical insights.
+
+            </p>
+
 
             <div
                 class="tableauPlaceholder"
                 id="viz1796211562675"
+                style="position: relative;"
             >
 
                 <noscript>
+
                     <a href="https://public.tableau.com/views/FIFA_WorldCup_Dashboard/Dashboard1">
+
                         <img
                             alt="FIFA World Cup Dashboard"
                             src="https://public.tableau.com/static/images/FI/FIFA_WorldCup_Dashboard/Dashboard1/1_rss.png"
+                            style="border: none;"
                         >
+
                     </a>
+
                 </noscript>
+
 
                 <object class="tableauViz" style="display:none;">
 
@@ -255,63 +351,167 @@
 
             </div>
 
-        </div>
+        </section>
 
-    </div>
 
-    <p class="dashboard-note">
-        Powered by Tableau Public | Takwimu Hub
-        <br>
-        Explore the dashboard using its interactive filters and controls.
-    </p>
 
-</section>
+        <!-- DASHBOARD 2: CO2 EMISSIONS -->
 
-<footer>
-    &copy; 2026 Takwimu Hub. All Rights Reserved.
-</footer>
+        <section class="tableau-card">
 
-<script type="text/javascript">
+            <h3>CO₂ Emissions by Regions and Years</h3>
 
-    // TABLEAU DASHBOARD EMBEDDING
+            <p class="tableau-description">
 
-    function loadTableauDashboard() {
+                Explore regional carbon dioxide emission patterns
+                and trends across different years through interactive
+                data visualisations.
 
-        const divElement = document.getElementById(
-            'viz1796211562675'
-        );
+            </p>
 
-        if (!divElement) return;
 
-        const vizElement = divElement.getElementsByTagName(
-            'object'
-        )[0];
+            <div
+                class="tableauPlaceholder"
+                id="viz1796218880167"
+                style="position: relative;"
+            >
 
-        if (!vizElement) return;
+                <noscript>
 
-        const screenWidth = divElement.offsetWidth;
+                    <a href="https://public.tableau.com/views/CO2EmissionbyRegionsYears/Dashboard1">
 
-        vizElement.style.width = '100%';
+                        <img
+                            alt="CO2 Emissions Dashboard"
+                            src="https://public.tableau.com/static/images/CO/CO2EmissionbyRegionsYears/Dashboard1/1_rss.png"
+                            style="border: none;"
+                        >
 
-        vizElement.style.height =
-            screenWidth > 800 ? '927px' : '1200px';
+                    </a>
 
-        const scriptElement = document.createElement('script');
+                </noscript>
 
-        scriptElement.src =
-            'https://public.tableau.com/javascripts/api/viz_v1.js';
 
-        scriptElement.async = true;
+                <object class="tableauViz" style="display:none;">
 
-        vizElement.parentNode.insertBefore(
-            scriptElement,
-            vizElement
-        );
-    }
+                    <param name="host_url"
+                        value="https%3A%2F%2Fpublic.tableau.com/">
 
-    window.addEventListener('load', loadTableauDashboard);
+                    <param name="embed_code_version" value="3">
 
-</script>
+                    <param name="site_root" value="">
+
+                    <param name="name"
+                        value="CO2EmissionbyRegionsYears/Dashboard1">
+
+                    <param name="tabs" value="no">
+
+                    <param name="toolbar" value="yes">
+
+                    <param name="static_image"
+                        value="https://public.tableau.com/static/images/CO/CO2EmissionbyRegionsYears/Dashboard1/1.png">
+
+                    <param name="animate_transition" value="yes">
+
+                    <param name="display_static_image" value="yes">
+
+                    <param name="display_spinner" value="yes">
+
+                    <param name="display_overlay" value="yes">
+
+                    <param name="display_count" value="yes">
+
+                    <param name="language" value="en-US">
+
+                </object>
+
+            </div>
+
+        </section>
+
+
+        <p class="dashboard-note">
+
+            Powered by Tableau Public | Takwimu Hub
+
+            <br>
+
+            Interact with the visualisations using the available
+            Tableau filters and dashboard controls.
+
+        </p>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <p>
+            &copy; 2026 Takwimu Hub. All Rights Reserved.
+        </p>
+
+        <p>
+            Empowering Africa with Insightful Data Solutions.
+        </p>
+
+    </footer>
+
+
+    <!-- TABLEAU JAVASCRIPT -->
+
+    <script type="text/javascript">
+
+        // LOAD TABLEAU DASHBOARDS
+
+        function loadTableauDashboard(dashboardId, height) {
+
+            const divElement = document.getElementById(dashboardId);
+
+            if (!divElement) return;
+
+            const vizElement =
+                divElement.getElementsByTagName('object')[0];
+
+            if (!vizElement) return;
+
+            vizElement.style.width = '100%';
+
+            vizElement.style.height = height;
+
+            const scriptElement = document.createElement('script');
+
+            scriptElement.src =
+                'https://public.tableau.com/javascripts/api/viz_v1.js';
+
+            scriptElement.async = true;
+
+            vizElement.parentNode.insertBefore(
+                scriptElement,
+                vizElement
+            );
+
+        }
+
+
+        // INITIALIZE BOTH DASHBOARDS
+
+        window.addEventListener('load', function() {
+
+            loadTableauDashboard(
+                'viz1796211562675',
+                '927px'
+            );
+
+            loadTableauDashboard(
+                'viz1796218880167',
+                '827px'
+            );
+
+        });
+
+    </script>
 
 </body>
+
 </html>
