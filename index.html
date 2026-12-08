@@ -1,1578 +1,680 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-    <title>Takwimu Hub | Data that Drives Decisions</title>
-
-    <style>
-        body {
-            font-family: 'Segoe UI', sans-serif;
-            margin: 0;
-            padding: 0;
-            background: #F1F8E9;
-            color: #212121;
-        }
-
-        header {
-            background: #2E7D32;
-            color: white;
-            padding: 2em;
-            text-align: center;
-        }
-
-        nav {
-            background: #388E3C;
-            text-align: center;
-            padding: 1em 0;
-        }
-
-        nav a {
-            color: white;
-            margin: 0 15px;
-            text-decoration: none;
-            font-weight: bold;
-        }
-
-        nav a:hover {
-            color: #FFC107;
-        }
-
-        section {
-            padding: 2em;
-        }
-
-        .services {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 1em;
-        }
-
-        .service-box {
-            background: white;
-            padding: 1em;
-            border-radius: 10px;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-            transition: 0.3s;
-        }
-
-        .service-box:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
-        }
-
-        footer {
-            background: #2E7D32;
-            color: white;
-            text-align: center;
-            padding: 1.5em;
-        }
-
-        .cta {
-            background: #FFC107;
-            color: #212121;
-            padding: 1em;
-            text-align: center;
-            border-radius: 8px;
-            margin-top: 1em;
-        }
-
-        /* ABOUT US */
-
-        #about {
-            padding: 3em 2em;
-            background-image:
-                linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
-                url('https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');
-            background-size: cover;
-            background-position: center;
-            background-repeat: no-repeat;
-            color: white;
-            position: relative;
-        }
-
-        #about h2 {
-            font-size: 2.5em;
-            margin-bottom: 1em;
-        }
-
-        #about p {
-            font-size: 1.2em;
-            line-height: 1.6;
-            max-width: 800px;
-            margin: 0 auto;
-            text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
-        }
-
-        /* MISSION, VISION AND VALUES */
-
-        #mission-vision {
-            padding: 3em 2em;
-            background: #ffffff;
-            text-align: center;
-        }
-
-        #mission-vision h2 {
-            color: #2E7D32;
-            font-size: 2.5em;
-            margin-bottom: 2em;
-        }
-
-        .mv-container {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2em;
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        .mv-card {
-            background: white;
-            padding: 2.5em 2em;
-            border-radius: 15px;
-            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
-            transition: transform 0.3s ease;
-            border-top: 5px solid #2E7D32;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .mv-card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 10px 25px rgba(0,0,0,0.12);
-        }
-
-        .mv-icon {
-            font-size: 3em;
-            margin-bottom: 0.5em;
-            color: #2E7D32;
-        }
-
-        .mv-card h3 {
-            color: #2E7D32;
-            font-size: 1.8em;
-            margin-bottom: 1em;
-        }
-
-        .mv-card p {
-            font-size: 1.1em;
-            line-height: 1.6;
-            color: #555;
-        }
-
-        .values-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 1.5em;
-            margin-top: 2em;
-        }
-
-        .value-item {
-            background: #F1F8E9;
-            padding: 1.5em;
-            border-radius: 10px;
-            text-align: left;
-            border-left: 4px solid #388E3C;
-            transition: transform 0.3s ease;
-        }
-
-        .value-item:hover {
-            transform: translateY(-5px);
-            background: #E8F5E9;
-        }
-
-        .value-icon {
-            font-size: 2em;
-            color: #2E7D32;
-            margin-bottom: 0.5em;
-        }
-
-        .value-item h4 {
-            color: #2E7D32;
-            margin: 0.5em 0;
-            font-size: 1.3em;
-        }
-
-        .value-item p {
-            font-size: 1em;
-            color: #666;
-            margin: 0;
-        }
-
-        /* INTERACTIVE TEAM SECTION */
-
-        #founders {
-            padding: 3em 2em;
-            background: linear-gradient(135deg, #ffffff 0%, #f5f5f5 100%);
-        }
-
-        #founders h2 {
-            color: #2E7D32;
-            font-size: 2.5em;
-            text-align: center;
-            margin-bottom: 1em;
-        }
-
-        .team-container {
-            display: grid;
-            grid-template-columns: 1fr 1.4fr;
-            gap: 35px;
-            max-width: 1150px;
-            margin: 0 auto;
-            align-items: stretch;
-        }
-
-        /* LEFT SIDE: TEAM NAMES */
-
-        .team-list {
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-        }
-
-        .team-member {
-            width: 100%;
-            text-align: left;
-            padding: 20px;
-            background: white;
-            border: none;
-            border-left: 5px solid transparent;
-            border-radius: 10px;
-            cursor: pointer;
-            color: #263b2c;
-            font-size: 1.1em;
-            font-weight: bold;
-            transition: all 0.3s ease;
-            box-shadow: 0 3px 10px rgba(0,0,0,0.06);
-        }
-
-        .team-member span {
-            display: block;
-            font-size: 0.85em;
-            font-weight: normal;
-            color: #666;
-            margin-top: 7px;
-        }
-
-        .team-member:hover,
-        .team-member.active {
-            background: #E8F5E9;
-            border-left-color: #2E7D32;
-            color: #2E7D32;
-            transform: translateX(5px);
-        }
-
-        .team-member:focus-visible {
-            outline: 3px solid #FFC107;
-            outline-offset: 3px;
-        }
-
-        /* RIGHT SIDE: MEMBER PROFILE */
-
-        .team-display {
-            background: white;
-            padding: 35px;
-            border-radius: 15px;
-            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
-            text-align: center;
-            min-height: 430px;
-        }
-
-        .team-photo {
-            width: 180px;
-            height: 180px;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 5px solid #2E7D32;
-            margin: 0 auto 20px;
-            display: block;
-        }
-
-        .team-photo-placeholder {
-            width: 180px;
-            height: 180px;
-            border-radius: 50%;
-            border: 5px solid #2E7D32;
-            background: #E8F5E9;
-            display: none;
-            align-items: center;
-            justify-content: center;
-            font-size: 4em;
-            margin: 0 auto 20px;
-        }
-
-        .team-display h3 {
-            color: #2E7D32;
-            font-size: 1.7em;
-            margin: 10px 0;
-        }
-
-        .team-display .position {
-            color: #388E3C;
-            font-weight: bold;
-            margin-bottom: 15px;
-            font-size: 1.1em;
-        }
-
-        .team-description {
-            color: #444;
-            line-height: 1.7;
-            margin-bottom: 20px;
-        }
-
-        .team-contact {
-            background: #f8f9fa;
-            padding: 15px;
-            border-radius: 8px;
-            text-align: left;
-        }
-
-        .team-contact p {
-            margin: 10px 0;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            overflow-wrap: anywhere;
-        }
-
-        .contact-icon {
-            color: #2E7D32;
-            font-weight: bold;
-        }
-
-        /* STATISTICS */
-
-        #stats {
-            padding: 3em 2em;
-            background: linear-gradient(135deg, #1B5E20 0%, #2E7D32 50%, #388E3C 100%);
-            color: white;
-            text-align: center;
-        }
-
-        .stats-container {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 2em;
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        .stat-item {
-            padding: 1.5em;
-        }
-
-        .stat-item h3 {
-            font-size: 3em;
-            margin: 0.5em 0;
-            color: #FFC107;
-        }
-
-        .stat-item p {
-            font-size: 1.2em;
-            opacity: 0.9;
-        }
-
-        /* PROCESS */
-
-        #process {
-            padding: 3em 2em;
-            background: #ffffff;
-            text-align: center;
-        }
-
-        #process h2 {
-            color: #2E7D32;
-            font-size: 2.5em;
-            margin-bottom: 2em;
-        }
-
-        .process-steps {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 2em;
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        .step {
-            padding: 2em 1em;
-            background: #F1F8E9;
-            border-radius: 10px;
-            position: relative;
-            transition: transform 0.3s ease;
-        }
-
-        .step:hover {
-            transform: translateY(-10px);
-            background: #E8F5E9;
-        }
-
-        .step-number {
-            position: absolute;
-            top: -20px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 40px;
-            height: 40px;
-            background: #2E7D32;
-            color: white;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: bold;
-            font-size: 1.2em;
-        }
-
-        .step h3 {
-            color: #2E7D32;
-            margin: 1.5em 0 1em 0;
-        }
-
-        /* SERVICES */
-
-        #services {
-            padding: 3em 2em;
-            background: linear-gradient(135deg, #F1F8E9 0%, #E8F5E9 50%, #DCEDC8 100%);
-            position: relative;
-        }
-
-        #services h2 {
-            text-align: center;
-            color: #2E7D32;
-            margin-bottom: 2em;
-            font-size: 2.5em;
-            position: relative;
-            z-index: 2;
-        }
-
-        #services::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background:
-                radial-gradient(circle at 20% 80%, rgba(46, 125, 50, 0.05) 0%, transparent 50%),
-                radial-gradient(circle at 80% 20%, rgba(76, 175, 80, 0.05) 0%, transparent 50%);
-            z-index: 1;
-        }
-
-        #services .services {
-            position: relative;
-            z-index: 2;
-        }
-
-        /* PORTFOLIO AND TESTIMONIALS */
-
-        #portfolio h2,
-        #testimonials h2 {
-            text-align: center;
-            color: #2E7D32;
-            margin-bottom: 2em;
-            font-size: 2.5em;
-        }
-
-        #testimonials .service-box {
-            border-left: 4px solid #FFC107;
-        }
-
-        /* CONTACT */
-
-        #contact {
-            padding: 3em 2em;
-            background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
-        }
-
-        #contact h2 {
-            text-align: center;
-            color: #2E7D32;
-            margin-bottom: 1em;
-            font-size: 2.5em;
-        }
-
-        .contact-container {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 3em;
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        .contact-info-box,
-        .contact-form {
-            background: white;
-            padding: 2em;
-            border-radius: 10px;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
-        }
-
-        .contact-form h3 {
-            color: #2E7D32;
-            margin-bottom: 1.5em;
-            text-align: center;
-        }
-
-        .contact-form form {
-            display: flex;
-            flex-direction: column;
-            gap: 1em;
-        }
-
-        .contact-form input,
-        .contact-form textarea {
-            padding: 0.8em;
-            border: 1px solid #ddd;
-            border-radius: 5px;
-            font-family: inherit;
-            font-size: 1em;
-        }
-
-        .contact-form textarea {
-            min-height: 150px;
-            resize: vertical;
-        }
-
-        .submit-btn {
-            background: #2E7D32;
-            color: white;
-            border: none;
-            padding: 1em;
-            border-radius: 5px;
-            font-size: 1em;
-            cursor: pointer;
-            transition: background 0.3s ease;
-            font-weight: bold;
-        }
-
-        .submit-btn:hover {
-            background: #1B5E20;
-        }
-
-        /* FOOTER */
-
-        .social-links {
-            margin: 1em 0 2em 0;
-        }
-
-        .social-links a {
-            color: white;
-            margin: 0 10px;
-            text-decoration: none;
-            display: inline-block;
-            padding: 0.5em 1em;
-            background: rgba(255,255,255,0.1);
-            border-radius: 5px;
-            transition: background 0.3s ease;
-        }
-
-        .social-links a:hover {
-            background: rgba(255,255,255,0.2);
-        }
-
-        /* BACK TO TOP */
-
-        #backToTop {
-            position: fixed;
-            bottom: 20px;
-            right: 20px;
-            background: #2E7D32;
-            color: white;
-            border: none;
-            width: 50px;
-            height: 50px;
-            border-radius: 50%;
-            cursor: pointer;
-            display: none;
-            font-size: 1.5em;
-            box-shadow: 0 3px 10px rgba(0,0,0,0.2);
-            z-index: 1000;
-            transition: background 0.3s ease;
-        }
-
-        #backToTop:hover {
-            background: #1B5E20;
-        }
-
-        /* MOBILE RESPONSIVENESS */
-
-        @media (max-width: 768px) {
-            .team-container {
-                grid-template-columns: 1fr;
-                gap: 25px;
-            }
-
-            .team-display {
-                padding: 25px 18px;
-                min-height: auto;
-            }
-
-            .team-member {
-                font-size: 1em;
-            }
-
-            nav a {
-                display: inline-block;
-                margin: 7px;
-            }
-
-            #about h2,
-            #mission-vision h2,
-            #founders h2,
-            #process h2,
-            #services h2,
-            #portfolio h2,
-            #testimonials h2,
-            #contact h2 {
-                font-size: 2em;
-            }
-        }
-        
-.service-link {
-    text-decoration: none;
-    color: inherit;
-    display: block;
-}
-
-.service-link .service-box {
-    height: 100%;
-    box-sizing: border-box;
-    transition: all 0.3s ease;
-    cursor: pointer;
-}
-
-.service-link .service-box:hover {
-    transform: translateY(-8px);
-    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
-}
-
-.service-link span {
-    display: inline-block;
-    margin-top: 15px;
-    color: #2E7D32;
-    font-weight: bold;
-}
-        
-/* SALES ANALYTICS DASHBOARD */
-
-#dashboard {
-    padding: 4em 2em;
-    background: #F1F8E9;
-}
-
-.dashboard-header {
-    text-align: center;
-    margin-bottom: 30px;
-}
-
-.dashboard-header span {
-    color: #388E3C;
-    font-weight: bold;
-    letter-spacing: 2px;
-    font-size: 13px;
-}
-
-.dashboard-header h2 {
-    color: #2E7D32;
-    font-size: 2.3em;
-}
-
-.dashboard-header p {
-    color: #666;
-}
-
-.dashboard-filter {
-    max-width: 1200px;
-    margin: 0 auto 25px;
-    display: flex;
-    align-items: center;
-    gap: 15px;
-    flex-wrap: wrap;
-}
-
-.dashboard-filter select {
-    padding: 10px;
-    border: 1px solid #2E7D32;
-    border-radius: 6px;
-    background: white;
-}
-
-.dashboard-filter span {
-    margin-left: auto;
-    color: #777;
-    font-size: 13px;
-}
-
-.kpi-container {
-    max-width: 1200px;
-    margin: auto;
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 18px;
-}
-
-.kpi-card {
-    background: white;
-    padding: 22px;
-    border-radius: 12px;
-    border-top: 4px solid #2E7D32;
-    box-shadow: 0 3px 12px rgba(0,0,0,0.07);
-}
-
-.kpi-card p {
-    color: #666;
-    margin: 0;
-}
-
-.kpi-card h3 {
-    color: #2E7D32;
-    font-size: 25px;
-    margin: 15px 0;
-}
-
-.kpi-card span {
-    color: #888;
-    font-size: 12px;
-}
-
-.dashboard-grid {
-    max-width: 1200px;
-    margin: 25px auto;
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 22px;
-}
-
-.chart-card {
-    background: white;
-    padding: 22px;
-    border-radius: 12px;
-    box-shadow: 0 3px 12px rgba(0,0,0,0.07);
-    min-width: 0;
-}
-
-.chart-card h3 {
-    color: #2E7D32;
-    margin-bottom: 20px;
-}
-
-.chart-card canvas {
-    max-height: 300px;
-}
-
-.dashboard-note {
-    text-align: center;
-    color: #777;
-    font-size: 13px;
-    margin-top: 25px;
-}
-
-@media(max-width: 700px) {
-    .dashboard-grid {
-        grid-template-columns: 1fr;
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#123d2b">
+  <meta name="description" content="Takwimu Hub empowers African organisations with data analytics, business intelligence, predictive modelling and practical data solutions.">
+  <title>Takwimu Hub | Turning Data Into Decisions</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --green-950:#102f23; --green-900:#123d2b; --green-800:#164b32;
+      --green-700:#21643e; --green-600:#2e7d4a; --green-100:#e8f2eb;
+      --green-50:#f4f8f4; --gold:#e9b949; --ink:#17231c;
+      --muted:#66736b; --line:#e4ebe5; --white:#fff;
+      --shadow:0 18px 50px rgba(17,54,37,.09); --radius:20px;
+      --max:1180px;
     }
-
-    .dashboard-header h2 {
-        font-size: 1.8em;
-    }
-}
-    </style>
-</head>
-
-<body>
-
-<!-- HEADER -->
-
-<header>
-    <img src="takwimu-hub-logo.png"
-         alt="Takwimu Hub Logo"
-         width="160"
-         height="160"
-         style="border-radius: 12px; margin-bottom: 1em;"/>
-
-    <h1>Takwimu Hub</h1>
-    <p>Empowering Africa with Insightful Data Solutions</p>
-</header>
-
-<!-- NAVIGATION -->
-
-<nav>
-    <a href="#about">About</a>
-    <a href="#mission-vision">Mission & Values</a>
-    <a href="#founders">Team</a>
-    <a href="#stats">Stats</a>
-    <a href="#services">Services</a>
-    <a href="#process">Process</a>
-    <a href="dashboard.html">Dashboard</a>
-    <a href="#portfolio">Portfolio</a>
-    <a href="#testimonials">Testimonials</a>
-    <a href="#contact">Contact</a>
-</nav>
-
-<!-- ABOUT US -->
-
-<section id="about">
-    <h2>About Us</h2>
-    <p>
-        Takwimu Hub is a data consultancy firm based in Kenya focused on
-        transforming African institutions through data-driven decisions.
-        We provide advanced analytics, predictive modeling, and strategic
-        insights to NGOs, SMEs, governments, and startups.
-    </p>
-</section>
-
-<!-- MISSION, VISION AND VALUES -->
-
-<section id="mission-vision">
-    <h2>Our Mission, Vision & Core Values</h2>
-
-    <div class="mv-container">
-
-        <div class="mv-card">
-            <div class="mv-icon">🎯</div>
-            <h3>Our Mission</h3>
-            <p>
-                To empower African businesses and organizations with
-                actionable data insights that drive growth, innovation,
-                and sustainable development across the continent.
-            </p>
-        </div>
-
-        <div class="mv-card">
-            <div class="mv-icon">🔭</div>
-            <h3>Our Vision</h3>
-            <p>
-                To become Africa's leading data consultancy, transforming
-                how decisions are made and setting the standard for
-                data-driven excellence in emerging markets.
-            </p>
-        </div>
-
-        <div class="mv-card" style="grid-column: span 2;">
-            <div class="mv-icon">💎</div>
-            <h3>Our Core Values</h3>
-
-            <div class="values-grid">
-
-                <div class="value-item">
-                    <div class="value-icon">🎯</div>
-                    <h4>Excellence</h4>
-                    <p>
-                        We deliver exceptional quality in every project,
-                        ensuring our solutions exceed expectations.
-                    </p>
-                </div>
-
-                <div class="value-item">
-                    <div class="value-icon">🤝</div>
-                    <h4>Integrity</h4>
-                    <p>
-                        We maintain transparency, honesty, and ethical
-                        standards in all our dealings.
-                    </p>
-                </div>
-
-                <div class="value-item">
-                    <div class="value-icon">🌍</div>
-                    <h4>African Focus</h4>
-                    <p>
-                        We understand local contexts and design solutions
-                        specifically for African challenges.
-                    </p>
-                </div>
-
-                <div class="value-item">
-                    <div class="value-icon">💡</div>
-                    <h4>Innovation</h4>
-                    <p>
-                        We embrace new technologies and creative approaches
-                        to solve complex problems.
-                    </p>
-                </div>
-
-                <div class="value-item">
-                    <div class="value-icon">👥</div>
-                    <h4>Collaboration</h4>
-                    <p>
-                        We work closely with clients, treating them as
-                        partners in the journey to success.
-                    </p>
-                </div>
-
-                <div class="value-item">
-                    <div class="value-icon">📚</div>
-                    <h4>Knowledge Sharing</h4>
-                    <p>
-                        We empower others through training and capacity
-                        building across Africa.
-                    </p>
-                </div>
-
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- INTERACTIVE TEAM SECTION -->
-
-<section id="founders">
-
-    <h2>Meet Our Team</h2>
-
-    <div class="team-container">
-
-        <!-- LEFT SIDE: TEAM MEMBER NAMES -->
-
-        <div class="team-list">
-
-            <button class="team-member active"
-                    onclick="showMember(0)"
-                    aria-pressed="true">
-
-                Richard Ndiege Otieno
-
-                <span>Chief Executive Officer & Lead Data Scientist</span>
-            </button>
-
-            <button class="team-member"
-                    onclick="showMember(1)"
-                    aria-pressed="false">
-
-                Bwani Christantoz
-
-                <span>Head of Data Engineering & Analytics</span>
-            </button>
-
-            <button class="team-member"
-                    onclick="showMember(2)"
-                    aria-pressed="false">
-
-                Emmanuel Chichole
-
-                <span>Machine Learning & AI Specialist</span>
-            </button>
-
-            <button class="team-member"
-                    onclick="showMember(3)"
-                    aria-pressed="false">
-
-                Alishia
-
-                <span>Business Intelligence & Visualization Lead</span>
-            </button>
-
-        </div>
-
-        <!-- RIGHT SIDE: SELECTED MEMBER PROFILE -->
-
-        <div class="team-display">
-
-            <img id="memberImage"
-                 class="team-photo"
-                 src="IMG_20250609_121935.jpg"
-                 alt="Richard Ndiege Otieno">
-           
-            <div id="memberPlaceholder"
-                 class="team-photo-placeholder">
-                👤
-            </div>
-
-            <h3 id="memberName">Richard Ndiege Otieno</h3>
-
-            <p class="position" id="memberRole">
-                Chief Executive Officer & Lead Data Scientist
-            </p>
-
-            <p class="team-description" id="memberDescription">
-                With 3+ years in data analytics and machine learning,
-                Richard leads our technical vision and strategic direction.
-            </p>
-
-            <div class="team-contact">
-
-                <p>
-                    <span class="contact-icon">📧</span>
-                    <span id="memberEmail">
-                        richard@takwimuhub.co.ke
-                    </span>
-                </p>
-
-                <p>
-                    <span class="contact-icon">📱</span>
-                    <span id="memberPhone">
-                        +254 759 159 461
-                    </span>
-                </p>
-
-                <p>
-                    <span class="contact-icon">💼</span>
-                    <span id="memberLinkedIn">
-                        Richard-Ndiege-Takwimu
-                    </span>
-                </p>
-
-            </div>
-
-        </div>
-
-    </div>
-</section>
-
-<!-- STATISTICS -->
-
-<section id="stats">
-
-    <h2>Our Impact in Numbers</h2>
-
-    <div class="stats-container">
-
-        <div class="stat-item">
-            <h3 id="projectCount">0</h3>
-            <p>Projects Completed</p>
-        </div>
-
-        <div class="stat-item">
-            <h3 id="clientCount">0</h3>
-            <p>Happy Clients</p>
-        </div>
-
-        <div class="stat-item">
-            <h3 id="experienceCount">0</h3>
-            <p>Years Experience</p>
-        </div>
-
-        <div class="stat-item">
-            <h3 id="teamCount">0</h3>
-            <p>Team Members</p>
-        </div>
-
-    </div>
-</section>
-
-<!-- SERVICES -->
-
-<section id="services">
-    <h2>Our Services</h2>
-
-    <div class="services">
-
-        <a href="services.html#data-analysis" class="service-link">
-            <div class="service-box">
-                <h3>Data Analysis and Visualizations</h3>
-                <p>Transform raw data into meaningful insights through
-                statistical analysis, interactive dashboards and reports.</p>
-                <span>Explore Service →</span>
-            </div>
-        </a>
-
-        <a href="services.html#predictive-analytics" class="service-link">
-            <div class="service-box">
-                <h3>Predictive Analytics and Machine Learning</h3>
-                <p>Use advanced statistical techniques and machine learning
-                to predict trends and support better decisions.</p>
-                <span>Explore Service →</span>
-            </div>
-        </a>
-
-        <a href="services.html#agriculture" class="service-link">
-            <div class="service-box">
-                <h3>Agricultural and Market Intelligence</h3>
-                <p>Provide data-driven insights to support agricultural
-                productivity, market research and investment decisions.</p>
-                <span>Explore Service →</span>
-            </div>
-        </a>
-
-        <a href="services.html#training" class="service-link">
-            <div class="service-box">
-                <h3>Training and Capacity Building</h3>
-                <p>Equip individuals and organizations with practical
-                data analytics, Python and visualization skills.</p>
-                <span>Explore Service →</span>
-            </div>
-        </a>
-
-    </div>
-</section>
-
-<!-- PROCESS -->
-
-<section id="process">
-
-    <h2>Our Data-Driven Process</h2>
-
-    <div class="process-steps">
-
-        <div class="step">
-            <div class="step-number">1</div>
-            <h3>Discovery & Consultation</h3>
-            <p>
-                We start by understanding your business needs, goals,
-                and data challenges through in-depth consultations.
-            </p>
-        </div>
-
-        <div class="step">
-            <div class="step-number">2</div>
-            <h3>Data Analysis & Exploration</h3>
-            <p>
-                Our team dives deep into your data, cleaning, exploring,
-                and identifying key patterns and insights.
-            </p>
-        </div>
-
-        <div class="step">
-            <div class="step-number">3</div>
-            <h3>Solution Development</h3>
-            <p>
-                We build customized data solutions, predictive models,
-                and interactive dashboards tailored to your needs.
-            </p>
-        </div>
-
-        <div class="step">
-            <div class="step-number">4</div>
-            <h3>Implementation & Training</h3>
-            <p>
-                We deploy the solution and provide comprehensive
-                training to ensure your team can leverage the insights.
-            </p>
-        </div>
-
-    </div>
-</section>
-
-<!-- PORTFOLIO -->
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:90px}
+    body{margin:0;font-family:'DM Sans',sans-serif;color:var(--ink);background:#fff;line-height:1.65}
+    h1,h2,h3,h4{font-family:'Manrope',sans-serif;line-height:1.2;margin-top:0;letter-spacing:-.025em}
+    h1{font-size:clamp(2.65rem,5.5vw,4.8rem);font-weight:800;letter-spacing:-.055em}
+    h2{font-size:clamp(2rem,3.6vw,3rem);font-weight:800}
+    p{margin-top:0}
+    a{color:inherit}
+    img{max-width:100%}
+    .container{width:min(var(--max),calc(100% - 44px));margin-inline:auto}
+    .section{padding:96px 0}
+    .section-soft{background:var(--green-50)}
+    .section-dark{background:var(--green-950);color:#fff}
+    .eyebrow{display:inline-flex;align-items:center;gap:9px;color:var(--green-700);font-size:.78rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;margin-bottom:16px}
+    .eyebrow:before{content:"";width:25px;height:2px;background:var(--gold)}
+    .section-heading{max-width:720px;margin:0 auto 48px;text-align:center}
+    .section-heading p{color:var(--muted);font-size:1.05rem;max-width:640px;margin:16px auto 0}
+    .section-dark .section-heading p{color:#c4d2c9}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:13px 21px;border-radius:9px;text-decoration:none;font-weight:700;border:1px solid transparent;transition:.25s ease;cursor:pointer;font:inherit;font-weight:700}
+    .btn-primary{background:var(--gold);color:#1d2b20;box-shadow:0 8px 22px rgba(233,185,73,.18)}
+    .btn-primary:hover{background:#f2c966;transform:translateY(-2px)}
+    .btn-outline{border-color:rgba(255,255,255,.42);color:#fff;background:transparent}
+    .btn-outline:hover{background:rgba(255,255,255,.1);border-color:#fff}
+    .btn-green{background:var(--green-800);color:#fff}
+    .btn-green:hover{background:var(--green-950);transform:translateY(-2px)}
+    .text-link{display:inline-flex;align-items:center;gap:8px;color:var(--green-700);font-weight:800;text-decoration:none}
+    .text-link:hover{gap:13px}
+
+    .site-header{position:sticky;top:0;z-index:1000;background:rgba(255,255,255,.96);backdrop-filter:blur(14px);border-bottom:1px solid rgba(228,235,229,.85)}
+    .nav-wrap{min-height:78px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .brand{display:flex;align-items:center;gap:12px;text-decoration:none;min-width:max-content}
+    .brand img{width:46px;height:46px;object-fit:contain;border-radius:10px}
+    .brand-name{font-family:'Manrope',sans-serif;font-weight:800;font-size:1.17rem;letter-spacing:-.04em;color:var(--green-950)}
+    .brand-name span{display:block;font:500 .65rem 'DM Sans',sans-serif;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+    .nav-links{display:flex;align-items:center;gap:20px}
+    .nav-links a{font-size:.88rem;font-weight:700;text-decoration:none;color:#425047;transition:color .2s}
+    .nav-links a:hover{color:var(--green-600)}
+    .nav-links .nav-cta{padding:10px 15px;border-radius:8px;background:var(--green-800);color:#fff}
+    .nav-links .nav-cta:hover{background:var(--green-950);color:#fff}
+    .menu-toggle{display:none;border:1px solid var(--line);background:#fff;border-radius:9px;width:44px;height:42px;font-size:1.3rem;color:var(--green-900);cursor:pointer}
+
+    .hero{position:relative;overflow:hidden;background:radial-gradient(circle at 80% 25%,rgba(77,143,95,.28),transparent 30%),linear-gradient(125deg,#102f23 0%,#164b32 56%,#21643e 100%);color:#fff;padding:92px 0 88px}
+    .hero:before{content:"";position:absolute;inset:0;opacity:.13;background-image:linear-gradient(rgba(255,255,255,.14) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.14) 1px,transparent 1px);background-size:48px 48px;mask-image:linear-gradient(90deg,black,transparent)}
+    .hero-grid{position:relative;display:grid;grid-template-columns:1.02fr .98fr;align-items:center;gap:54px}
+    .hero .eyebrow{color:#d7e7dc}
+    .hero h1{max-width:700px;margin-bottom:22px}
+    .hero h1 span{color:var(--gold)}
+    .hero-copy{max-width:590px;color:#d7e4dc;font-size:1.1rem;line-height:1.8;margin-bottom:30px}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:13px}
+    .hero-note{display:flex;align-items:center;gap:10px;margin-top:28px;color:#c6d7cc;font-size:.86rem}
+    .hero-note strong{color:#fff}
+    .hero-visual{position:relative;min-width:0}
+    .visual-glow{position:absolute;width:80%;height:80%;top:10%;left:10%;background:rgba(233,185,73,.16);filter:blur(65px);border-radius:50%}
+    .dashboard-preview{position:relative;background:#f8fbf8;color:var(--ink);padding:19px;border-radius:18px;box-shadow:0 30px 80px rgba(0,0,0,.28);transform:perspective(1000px) rotateY(-5deg) rotateX(2deg)}
+    .preview-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;font-size:.78rem;font-weight:800}
+    .live-dot{display:inline-flex;align-items:center;gap:6px;color:var(--green-700);font-size:.68rem}
+    .live-dot:before{content:"";width:7px;height:7px;background:#39a96b;border-radius:50%}
+    .preview-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+    .preview-kpi{background:#fff;border:1px solid #e8eee9;border-radius:10px;padding:12px}
+    .preview-kpi small{display:block;color:#7a877e;font-size:.62rem}
+    .preview-kpi strong{display:block;font:800 1.15rem 'Manrope';color:var(--green-900);margin-top:4px}
+    .preview-chart{background:#fff;border:1px solid #e8eee9;border-radius:10px;margin-top:10px;padding:14px}
+    .preview-chart-head{display:flex;justify-content:space-between;font-size:.72rem;font-weight:800;margin-bottom:12px}
+    .chart-bars{height:128px;display:flex;align-items:end;gap:9px;padding:8px 4px 0;border-bottom:1px solid #e8eee9;background:repeating-linear-gradient(to bottom,transparent 0,transparent 30px,#edf1ed 31px)}
+    .chart-bars i{display:block;flex:1;min-width:8px;border-radius:5px 5px 0 0;background:linear-gradient(180deg,#69a77a,#21643e)}
+    .chart-labels{display:flex;justify-content:space-between;color:#879188;font-size:.58rem;margin-top:7px}
+    .preview-foot{display:flex;justify-content:space-between;align-items:center;color:#718076;font-size:.65rem;margin-top:12px}
+    .floating-tag{position:absolute;right:-20px;bottom:22px;background:#fff;color:var(--green-900);padding:12px 16px;border-radius:12px;box-shadow:var(--shadow);font-size:.78rem;font-weight:800}
+
+    .trust-strip{border-bottom:1px solid var(--line);background:#fff}
+    .trust-inner{display:flex;justify-content:space-between;align-items:center;gap:22px;padding:23px 0;flex-wrap:wrap}
+    .trust-inner p{margin:0;color:var(--muted);font-size:.84rem;font-weight:700}
+    .trust-tags{display:flex;gap:10px;flex-wrap:wrap}
+    .trust-tags span{padding:7px 12px;border:1px solid var(--line);border-radius:999px;color:#526157;font-size:.78rem;font-weight:700}
+
+    .about-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:65px;align-items:center}
+    .about-art{min-height:390px;border-radius:var(--radius);background:linear-gradient(145deg,rgba(16,47,35,.15),rgba(16,47,35,.65)),url('https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=85') center/cover;position:relative;overflow:hidden}
+    .about-art-card{position:absolute;bottom:22px;left:22px;right:22px;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);padding:18px 20px;border-radius:13px;color:var(--ink)}
+    .about-art-card strong{font:800 1.35rem 'Manrope';color:var(--green-900);display:block}
+    .about-art-card span{color:var(--muted);font-size:.84rem}
+    .about-copy h2{margin-bottom:18px}
+    .about-copy>p{color:var(--muted);font-size:1.04rem}
+    .check-list{list-style:none;padding:0;margin:24px 0 28px;display:grid;gap:12px}
+    .check-list li{display:flex;gap:11px;align-items:flex-start;color:#405047}
+    .check-list li:before{content:"✓";display:grid;place-items:center;flex:0 0 23px;height:23px;border-radius:50%;background:var(--green-100);color:var(--green-700);font-weight:900;font-size:.8rem}
+
+    .mission-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .info-card,.service-card,.industry-card,.project-card,.insight-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 8px 28px rgba(17,54,37,.045);transition:transform .25s,box-shadow .25s,border-color .25s}
+    .info-card:hover,.service-card:hover,.industry-card:hover,.project-card:hover,.insight-card:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:#cbdccf}
+    .info-card{padding:30px}
+    .card-icon{width:48px;height:48px;display:grid;place-items:center;background:var(--green-100);border-radius:13px;color:var(--green-800);font-size:1.35rem;margin-bottom:19px}
+    .info-card h3{color:var(--green-900);font-size:1.25rem;margin-bottom:12px}
+    .info-card p{color:var(--muted);margin-bottom:0}
+    .values-wrap{margin-top:22px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:30px}
+    .values-wrap h3{text-align:center;color:var(--green-900);margin-bottom:24px}
+    .values-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    .value-item{padding:17px;background:var(--green-50);border-radius:12px;border-left:3px solid var(--green-600)}
+    .value-item h4{font-size:1rem;color:var(--green-900);margin:0 0 6px}
+    .value-item p{font-size:.88rem;color:var(--muted);margin:0}
+
+    .services-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:17px}
+    .service-card{padding:25px;display:flex;flex-direction:column;min-height:270px}
+    .service-card .card-icon{background:#f1f6f1}
+    .service-card h3{font-size:1.08rem;color:var(--green-900);margin-bottom:12px}
+    .service-card p{font-size:.92rem;color:var(--muted);flex:1}
+    .service-card a{font-size:.86rem}
+
+    .industries-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:17px}
+    .industry-card{padding:25px;background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.13);box-shadow:none}
+    .industry-card:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.3)}
+    .industry-card .card-icon{background:rgba(233,185,73,.14);color:var(--gold)}
+    .industry-card h3{font-size:1.08rem;color:#fff;margin-bottom:10px}
+    .industry-card p{color:#c5d4ca;font-size:.9rem;margin:0}
+
+    .impact-band{background:linear-gradient(115deg,#123d2b,#21643e);color:#fff;padding:58px 0}
+    .stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;text-align:center}
+    .stat-item{padding:10px}
+    .stat-item strong{display:block;font:800 clamp(2rem,4vw,3rem) 'Manrope';color:var(--gold);letter-spacing:-.04em}
+    .stat-item span{display:block;color:#d7e4dc;font-size:.9rem;margin-top:6px}
+
+    .process-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;counter-reset:steps}
+    .process-card{position:relative;padding:27px 22px;background:#fff;border:1px solid var(--line);border-radius:16px}
+    .process-number{width:39px;height:39px;display:grid;place-items:center;border-radius:50%;background:var(--green-800);color:#fff;font:800 1rem 'Manrope';margin-bottom:22px}
+    .process-card h3{font-size:1.08rem;color:var(--green-900)}
+    .process-card p{font-size:.9rem;color:var(--muted);margin:0}
+
+    .showcase-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+    .showcase-card{background:#fff;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow)}
+    .showcase-visual{padding:22px;background:linear-gradient(135deg,#e8f2eb,#f7faf7);min-height:230px;display:flex;align-items:center;justify-content:center}
+    .mini-dashboard{width:100%;max-width:500px;background:#fff;border-radius:12px;padding:14px;box-shadow:0 10px 30px rgba(16,47,35,.1)}
+    .mini-title{font:800 .8rem 'Manrope';color:var(--green-900);margin-bottom:12px}
+    .mini-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+    .mini-kpis div{background:#f4f8f4;border-radius:7px;padding:10px}
+    .mini-kpis small{display:block;color:#718076;font-size:.56rem}
+    .mini-kpis b{font:800 .9rem 'Manrope';color:var(--green-800)}
+    .mini-graph{height:90px;display:flex;align-items:end;gap:7px;padding:12px 6px 0;margin-top:10px;background:repeating-linear-gradient(to bottom,transparent 0,transparent 27px,#edf1ed 28px)}
+    .mini-graph i{flex:1;border-radius:4px 4px 0 0;background:linear-gradient(#77ad84,#21643e)}
+    .showcase-content{padding:23px 25px 26px}
+    .showcase-content h3{font-size:1.18rem;color:var(--green-900);margin-bottom:8px}
+    .showcase-content p{color:var(--muted);font-size:.91rem}
+    .tool-tags{display:flex;gap:7px;flex-wrap:wrap;margin:14px 0 17px}
+    .tool-tags span{background:var(--green-50);color:var(--green-800);border:1px solid #e0ebe2;border-radius:99px;padding:5px 9px;font-size:.72rem;font-weight:800}
+    .showcase-cta{text-align:center;margin-top:30px}
+
+    .portfolio-toolbar{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin:-15px 0 30px}
+    .filter-btn{border:1px solid var(--line);background:#fff;color:#526157;border-radius:99px;padding:8px 15px;font:700 .82rem 'DM Sans';cursor:pointer;transition:.2s}
+    .filter-btn.active,.filter-btn:hover{background:var(--green-800);border-color:var(--green-800);color:#fff}
+    .portfolio-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+    .project-card{overflow:hidden}
+    .project-top{min-height:145px;padding:22px;display:flex;align-items:flex-end;justify-content:space-between;background:linear-gradient(135deg,#dcebe0,#f5f8f5)}
+    .project-top .project-symbol{font-size:2.5rem}
+    .project-category{font-size:.7rem;text-transform:uppercase;letter-spacing:.12em;font-weight:800;color:var(--green-700)}
+    .project-body{padding:23px}
+    .project-body h3{font-size:1.15rem;color:var(--green-900);margin:8px 0 10px}
+    .project-body p{font-size:.91rem;color:var(--muted);margin-bottom:14px}
+    .project-card[hidden]{display:none}
+
+    .team-layout{display:grid;grid-template-columns:.78fr 1.22fr;gap:22px;max-width:1050px;margin:auto}
+    .team-list{display:grid;gap:10px;align-content:start}
+    .team-member{width:100%;text-align:left;padding:17px 18px;background:#fff;border:1px solid var(--line);border-left:4px solid transparent;border-radius:12px;cursor:pointer;transition:.2s;color:var(--ink);font:700 .95rem 'DM Sans'}
+    .team-member span{display:block;color:var(--muted);font-size:.8rem;font-weight:500;margin-top:5px}
+    .team-member:hover,.team-member.active{background:var(--green-50);border-left-color:var(--green-700);color:var(--green-800)}
+    .team-display{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:32px;box-shadow:var(--shadow);text-align:center}
+    .team-photo,.team-photo-placeholder{width:155px;height:155px;border-radius:50%;object-fit:cover;border:5px solid var(--green-100);margin:0 auto 18px;display:block}
+    .team-photo-placeholder{display:none;align-items:center;justify-content:center;background:var(--green-100);font-size:3.5rem}
+    .team-display h3{color:var(--green-900);font-size:1.45rem;margin-bottom:7px}
+    .team-display .position{color:var(--green-700);font-weight:800;font-size:.92rem;margin-bottom:14px}
+    .team-description{color:var(--muted);max-width:590px;margin:0 auto 20px}
+    .team-contact{display:flex;justify-content:center;gap:10px 20px;flex-wrap:wrap;padding-top:17px;border-top:1px solid var(--line);font-size:.84rem;color:#56645a}
+
+    .insights-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .insight-card{padding:25px}
+    .insight-label{color:var(--green-700);font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+    .insight-card h3{font-size:1.1rem;color:var(--green-900);margin:12px 0}
+    .insight-card p{font-size:.9rem;color:var(--muted)}
+    .insight-card .text-link{font-size:.86rem}
+
+    .testimonial-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .quote-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:25px}
+    .quote-mark{font:800 2.6rem 'Manrope';color:var(--gold);line-height:1}
+    .quote-card p{color:#4f5e54;font-size:.94rem;margin:12px 0 20px}
+    .quote-card strong{color:var(--green-900);font-size:.86rem}
+
+    .contact-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:25px;max-width:1050px;margin:auto}
+    .contact-panel{background:var(--green-950);color:#fff;border-radius:var(--radius);padding:32px}
+    .contact-panel h3{font-size:1.45rem}
+    .contact-panel>p{color:#c6d7cc}
+    .contact-detail{padding:15px 0;border-bottom:1px solid rgba(255,255,255,.13)}
+    .contact-detail:last-child{border:0}
+    .contact-detail small{display:block;color:#a9c0b0;font-size:.73rem;text-transform:uppercase;letter-spacing:.1em;font-weight:800}
+    .contact-detail a,.contact-detail span{color:#fff;text-decoration:none;font-weight:600;overflow-wrap:anywhere}
+    .contact-form{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:32px;box-shadow:var(--shadow)}
+    .contact-form h3{color:var(--green-900);font-size:1.4rem;margin-bottom:20px}
+    .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    .field{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+    .field.full{grid-column:1/-1}
+    .field label{font-size:.82rem;font-weight:800;color:#435248}
+    .field input,.field textarea{width:100%;padding:12px 13px;border:1px solid #dce5dd;border-radius:8px;font:inherit;font-size:.92rem;outline:none;background:#fbfdfb}
+    .field input:focus,.field textarea:focus{border-color:var(--green-600);box-shadow:0 0 0 3px rgba(46,125,74,.1)}
+    .field textarea{min-height:130px;resize:vertical}
+    .form-note{font-size:.76rem;color:var(--muted);margin:12px 0 0}
+
+     footer{background:#0b251a;color:#d3dfd6;padding:55px 0 22px}
+    .footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:35px;padding-bottom:35px}
+    .footer-brand{color:#fff;font:800 1.35rem 'Manrope';margin-bottom:12px}
+    .footer-about p{color:#aebfb3;font-size:.88rem;max-width:300px}
+    .footer-col h4{color:#fff;font-size:.9rem;margin-bottom:15px}
+    .footer-col a{display:block;text-decoration:none;color:#b7c7bc;font-size:.86rem;margin:9px 0}
+    .footer-col a:hover{color:var(--gold)}
+    .social-links{display:flex;gap:9px;flex-wrap:wrap;margin-top:17px}
+    .social-links a{display:grid;place-items:center;width:36px;height:36px;border:1px solid rgba(255,255,255,.2);border-radius:50%;font-size:.75rem;font-weight:800}
+    .footer-bottom{border-top:1px solid rgba(255,255,255,.12);padding-top:19px;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;color:#91a69a;font-size:.78rem}
+    #backToTop{position:fixed;right:22px;bottom:22px;z-index:900;width:46px;height:46px;border:0;border-radius:50%;background:var(--gold);color:var(--green-950);font-size:1.25rem;font-weight:900;box-shadow:var(--shadow);cursor:pointer;opacity:0;visibility:hidden;transform:translateY(10px);transition:.25s}
+    #backToTop.visible{opacity:1;visibility:visible;transform:translateY(0)}
+    .reveal{opacity:0;transform:translateY(18px);transition:opacity .65s ease,transform .65s ease}
+    .reveal.in-view{opacity:1;transform:translateY(0)}
+
+    @media(max-width:1050px){.nav-links{gap:12px}.nav-links a{font-size:.8rem}.hero-grid{gap:30px}.services-grid,.industries-grid{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:800px){.section{padding:72px 0}.menu-toggle{display:block}.nav-links{display:none;position:absolute;top:78px;left:0;right:0;background:#fff;border-bottom:1px solid var(--line);padding:16px 22px 22px;box-shadow:0 18px 25px rgba(0,0,0,.08);align-items:stretch;flex-direction:column;gap:0}.nav-links.open{display:flex}.nav-links a{padding:11px 4px;font-size:.93rem}.nav-links .nav-cta{text-align:center;margin-top:8px}.hero{padding:70px 0}.hero-grid,.about-grid,.contact-grid{grid-template-columns:1fr}.hero-visual{max-width:620px;margin:10px auto 0;width:100%}.about-grid{gap:32px}.about-art{min-height:300px}.mission-grid{grid-template-columns:1fr}.values-grid{grid-template-columns:repeat(2,1fr)}.stats-grid{grid-template-columns:repeat(2,1fr)}.process-grid{grid-template-columns:repeat(2,1fr)}.team-layout{grid-template-columns:1fr}.team-list{grid-template-columns:repeat(2,1fr)}.insights-grid,.testimonial-grid{grid-template-columns:1fr}.footer-grid{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:560px){.container{width:min(100% - 30px,var(--max))}.section{padding:60px 0}.hero h1{font-size:2.55rem}.hero-copy{font-size:1rem}.hero-actions .btn{width:100%}.dashboard-preview{padding:12px;transform:none}.floating-tag{right:-5px;bottom:-20px}.trust-inner{align-items:flex-start}.trust-tags{gap:7px}.trust-tags span{font-size:.7rem}.services-grid,.industries-grid,.showcase-grid,.portfolio-grid,.process-grid{grid-template-columns:1fr}.values-grid{grid-template-columns:1fr}.team-list{grid-template-columns:1fr}.team-display{padding:24px 17px}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.contact-panel,.contact-form{padding:24px}.footer-grid{grid-template-columns:1fr 1fr;gap:25px}.footer-about{grid-column:1/-1}.footer-bottom{font-size:.72rem}.preview-kpi{padding:8px}.preview-kpi strong{font-size:.95rem}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
     
-<section id="portfolio">
+#submitBtn:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+    transform: none;
+}
 
-    <h2>Our Portfolio</h2>
+#formStatus {
+    margin-top: 15px;
+    font-weight: 600;
+    line-height: 1.6;
+}
 
-    <div class="services">
+#contactForm {
+    width: 100%;
+}
 
-        <div class="service-box">
-            <h3>House Price Prediction</h3>
-            <p>
-                Built a machine learning model to predict house prices
-                across a Commercial Centre using Python, Pandas,
-                and Scikit-learn.
-            </p>
-        </div>
-
-        <div class="service-box">
-            <h3>Student Performance Analysis</h3>
-            <p>
-                Analysed education data to uncover factors affecting
-                student success. Delivered interactive dashboards
-                to guide school decisions.
-            </p>
-        </div>
-
-        <div class="service-box">
-            <h3>Forecast Daily Bike Rental Demand Using Time Series Models</h3>
-            <p>
-                Used historical rental patterns, weather data, and
-                temporal features to build a time series forecasting
-                model that predicts daily bike rental demand for
-                urban mobility systems.
-            </p>
-        </div>
-
-        <div class="service-box">
-            <h3>Social Media Engagement Analysis & Performance Dashboard</h3>
-            <p>
-                Used post-level engagement data across multiple platforms
-                (Facebook, Instagram, Twitter) to build an interactive
-                analytics dashboard that identifies top-performing
-                content types, optimal posting times, and sentiment
-                impact on audience engagement for data-driven
-                social media strategy.
-            </p>
-        </div>
-
+.field input:focus,
+.field textarea:focus {
+    outline: none;
+    border-color: #2e7d4a;
+    box-shadow: 0 0 0 3px rgba(46, 125, 74, 0.12);
+}
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="#home" aria-label="Takwimu Hub home">
+        <img src="takwimu-hub-logo.png" alt="Takwimu Hub logo" onerror="this.style.display='none'">
+        <div class="brand-name">Takwimu Hub<span>Data that drives decisions</span></div>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#industries">Industries</a>
+        <a href="#dashboard">Showcase</a>
+        <a href="#portfolio">Portfolio</a>
+        <a href="#founders">Team</a>
+        <a href="#insights">Insights</a>
+        <a href="#contact" class="nav-cta">Let's Talk</a>
+      </nav>
     </div>
-</section>
+  </header>
 
-<!-- TESTIMONIALS -->
-
-<section id="testimonials">
-
-    <h2>What Our Clients Say</h2>
-
-    <div class="services">
-
-        <div class="service-box">
-            <p>
-                "Takwimu Hub helped us understand our customer behavior
-                through detailed analytics. Our decisions are now fully
-                data-backed."
-                <br>
-                <strong>-Grace M., Startup Founder</strong>
-            </p>
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <span class="eyebrow">African insight. Measurable impact.</span>
+          <h1>Turning Data Into <span>Decisions.</span></h1>
+          <p class="hero-copy">We help businesses and institutions make confident decisions through data analytics, business intelligence, predictive modelling and practical data solutions.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#services">Explore our solutions <span>→</span></a>
+            <a class="btn btn-outline" href="#portfolio">View our projects</a>
+          </div>
+          <div class="hero-note"><strong>Takwimu Hub</strong><span>·</span> Empowering Africa with Insightful Data Solutions</div>
         </div>
-
-        <div class="service-box">
-            <p>
-                "Their team delivered an agricultural dashboard that
-                changed how we invest. Highly recommended for data
-                consulting in East Africa."
-                <br>
-                <strong>- David K., Agribusiness Consultant</strong>
-            </p>
+        <div class="hero-visual" aria-label="Illustrative business intelligence dashboard preview">
+          <div class="visual-glow"></div>
+          <div class="dashboard-preview">
+            <div class="preview-top"><span>Business Performance Overview</span><span class="live-dot">Analytics preview</span></div>
+            <div class="preview-kpis">
+              <div class="preview-kpi"><small>Total Revenue</small><strong>2.8M</strong></div>
+              <div class="preview-kpi"><small>Orders</small><strong>4,820</strong></div>
+              <div class="preview-kpi"><small>Growth</small><strong>+18.6%</strong></div>
+            </div>
+            <div class="preview-chart">
+              <div class="preview-chart-head"><span>Performance trend</span><span style="color:#2e7d4a">Illustrative data</span></div>
+              <div class="chart-bars"><i style="height:32%"></i><i style="height:48%"></i><i style="height:42%"></i><i style="height:66%"></i><i style="height:56%"></i><i style="height:82%"></i><i style="height:72%"></i><i style="height:96%"></i></div>
+              <div class="chart-labels"><span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span><span>Jul</span><span>Aug</span></div>
+            </div>
+            <div class="preview-foot"><span>Business intelligence</span><span>Data → Insight → Action</span></div>
+          </div>
+          <div class="floating-tag">Insights that move you forward ↗</div>
         </div>
+      </div>
+    </section>
 
-        <div class="service-box">
-            <p>
-                "The visualizations were easy to understand and presented
-                with clarity. I was impressed by their professionalism."
-                <br>
-                <strong>- Prof. M. Otieno, University Partner</strong>
-            </p>
+    <div class="trust-strip"><div class="container trust-inner"><p>Practical data solutions for organisations across:</p><div class="trust-tags"><span>SMEs</span><span>NGOs</span><span>Government</span><span>Startups</span><span>Institutions</span></div></div></div>
+
+    <section class="section" id="about">
+      <div class="container about-grid">
+        <div class="about-art reveal"><div class="about-art-card"><strong>Evidence-led decisions</strong><span>Turning complex information into clear direction.</span></div></div>
+        <div class="about-copy reveal">
+          <span class="eyebrow">Who we are</span>
+          <h2>Making data useful, accessible and actionable.</h2>
+          <p>Takwimu Hub is a data consultancy firm based in Kenya focused on transforming African institutions through data-driven decisions. We provide advanced analytics, predictive modeling, and strategic insights to NGOs, SMEs, governments, and startups.</p>
+          <ul class="check-list"><li>Transform raw data into meaningful insights.</li><li>Build dashboards that make performance easier to understand.</li><li>Apply statistical and predictive methods to support planning.</li><li>Strengthen data skills through practical training and capacity building.</li></ul>
+          <a class="btn btn-green" href="#contact">Discuss a data challenge <span>→</span></a>
         </div>
+      </div>
+    </section>
 
-    </div>
-</section>
+    <section class="section section-soft" id="mission-vision">
+      <div class="container">
+        <div class="section-heading"><span class="eyebrow">Our foundation</span><h2>Purpose, direction & principles</h2><p>Our work is guided by a clear mission, an ambitious vision and values that put people, integrity and impact first.</p></div>
+        <div class="mission-grid">
+          <article class="info-card reveal"><div class="card-icon">◎</div><h3>Our Mission</h3><p>To empower African businesses and organizations with actionable data insights that drive growth, innovation, and sustainable development across the continent.</p></article>
+          <article class="info-card reveal"><div class="card-icon">⌖</div><h3>Our Vision</h3><p>To become Africa's leading data consultancy, transforming how decisions are made and setting the standard for data-driven excellence in emerging markets.</p></article>
+          <article class="info-card reveal"><div class="card-icon">✧</div><h3>Our Commitment</h3><p>We combine analytical thinking, responsible use of data and practical collaboration to make insights relevant to the people who use them.</p></article>
+        </div>
+        <div class="values-wrap reveal"><h3>Our Core Values</h3><div class="values-grid">
+          <div class="value-item"><h4>Excellence</h4><p>We deliver exceptional quality in every project, ensuring our solutions exceed expectations.</p></div>
+          <div class="value-item"><h4>Integrity</h4><p>We maintain transparency, honesty, and ethical standards in all our dealings.</p></div>
+          <div class="value-item"><h4>African Focus</h4><p>We understand local contexts and design solutions specifically for African challenges.</p></div>
+          <div class="value-item"><h4>Innovation</h4><p>We embrace new technologies and creative approaches to solve complex problems.</p></div>
+          <div class="value-item"><h4>Collaboration</h4><p>We work closely with clients, treating them as partners in the journey to success.</p></div>
+          <div class="value-item"><h4>Knowledge Sharing</h4><p>We empower others through training and capacity building across Africa.</p></div>
+        </div></div>
+      </div>
+    </section>
 
-<!-- CONTACT -->
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section-heading"><span class="eyebrow">What we do</span><h2>Data solutions built around your goals</h2><p>From understanding historical performance to anticipating what comes next, we help turn information into practical action.</p></div>
+        <div class="services-grid">
+          <article class="service-card reveal"><div class="card-icon">▥</div><h3>Data Analysis & Visualizations</h3><p>Transform raw data into meaningful insights through statistical analysis, interactive dashboards and reports.</p><a class="text-link" href="services.html#data-analysis">Explore service →</a></article>
+          <article class="service-card reveal"><div class="card-icon">⌁</div><h3>Predictive Analytics & Machine Learning</h3><p>Use advanced statistical techniques and machine learning to predict trends and support better decisions.</p><a class="text-link" href="services.html#predictive-analytics">Explore service →</a></article>
+          <article class="service-card reveal"><div class="card-icon">◫</div><h3>Agricultural & Market Intelligence</h3><p>Provide data-driven insights to support agricultural productivity, market research and investment decisions.</p><a class="text-link" href="services.html#agriculture">Explore service →</a></article>
+          <article class="service-card reveal"><div class="card-icon">▤</div><h3>Training & Capacity Building</h3><p>Equip individuals and organizations with practical data analytics, Python and visualization skills.</p><a class="text-link" href="services.html#training">Explore service →</a></article>
+        </div>
+      </div>
+    </section>
 
-<section id="contact">
+    <section class="section section-dark" id="industries">
+      <div class="container">
+        <div class="section-heading"><span class="eyebrow">Where we create value</span><h2>Industry-focused data intelligence</h2><p>We adapt analytical methods to the decisions, operating realities and outcomes that matter in each sector.</p></div>
+        <div class="industries-grid">
+          <article class="industry-card reveal"><div class="card-icon">▣</div><h3>Retail & E-commerce</h3><p>Sales performance, customer behaviour, inventory visibility and operational reporting.</p></article>
+          <article class="industry-card reveal"><div class="card-icon">♧</div><h3>Agriculture</h3><p>Agricultural productivity, market intelligence, trends and forecasting insights.</p></article>
+          <article class="industry-card reveal"><div class="card-icon">⌂</div><h3>Education</h3><p>Student performance analysis, institutional reporting and evidence-led planning.</p></article>
+          <article class="industry-card reveal"><div class="card-icon">◎</div><h3>NGOs & Government</h3><p>Monitoring and evaluation, impact assessment and programme performance reporting.</p></article>
+        </div>
+      </div>
+    </section>
 
-    <h2>Contact Us</h2>
+    <section class="impact-band" id="stats"><div class="container stats-grid">
+      <div class="stat-item"><strong data-count="15">0</strong><span>Projects Completed</span></div>
+      <div class="stat-item"><strong data-count="10">0</strong><span>Happy Clients</span></div>
+      <div class="stat-item"><strong data-count="3">0</strong><span>Years Experience</span></div>
+      <div class="stat-item"><strong data-count="4">0</strong><span>Team Members</span></div>
+    </div></section>
 
-    <div class="contact-container">
+    <section class="section section-soft" id="process">
+      <div class="container"><div class="section-heading"><span class="eyebrow">How we work</span><h2>A clear path from question to action</h2><p>Our process keeps the work collaborative, transparent and focused on the decision that needs to be made.</p></div>
+        <div class="process-grid">
+          <article class="process-card reveal"><div class="process-number">01</div><h3>Discovery & Consultation</h3><p>We start by understanding your business needs, goals, and data challenges through in-depth consultations.</p></article>
+          <article class="process-card reveal"><div class="process-number">02</div><h3>Data Analysis & Exploration</h3><p>Our team dives deep into your data, cleaning, exploring, and identifying key patterns and insights.</p></article>
+          <article class="process-card reveal"><div class="process-number">03</div><h3>Solution Development</h3><p>We build customized data solutions, predictive models, and interactive dashboards tailored to your needs.</p></article>
+          <article class="process-card reveal"><div class="process-number">04</div><h3>Implementation & Training</h3><p>We deploy the solution and provide comprehensive training to ensure your team can leverage the insights.</p></article>
+        </div>
+      </div>
+    </section>
 
-        <div class="contact-info-box">
+    <section class="section" id="dashboard">
+      <div class="container"><div class="section-heading"><span class="eyebrow">Analytics showcase</span><h2>See what your data can reveal</h2><p>Explore examples of the questions that interactive dashboards can help organisations answer. The figures shown in these visual previews are illustrative.</p></div>
+        <div class="showcase-grid">
+          <article class="showcase-card reveal"><div class="showcase-visual"><div class="mini-dashboard"><div class="mini-title">Retail Sales Performance</div><div class="mini-kpis"><div><small>Revenue</small><b>KES 2.8M</b></div><div><small>Orders</small><b>4,820</b></div><div><small>Avg. order</small><b>KES 580</b></div></div><div class="mini-graph"><i style="height:35%"></i><i style="height:54%"></i><i style="height:46%"></i><i style="height:76%"></i><i style="height:60%"></i><i style="height:91%"></i><i style="height:70%"></i></div></div></div><div class="showcase-content"><h3>Retail & Sales Analytics</h3><p>Track revenue, orders, product performance and sales patterns to support commercial decisions.</p><div class="tool-tags"><span>Power BI</span><span>Excel</span><span>SQL</span></div><a class="text-link" href="dashboard.html">Explore dashboard →</a></div></article>
+          <article class="showcase-card reveal"><div class="showcase-visual"><div class="mini-dashboard"><div class="mini-title">Delivery Operations Overview</div><div class="mini-kpis"><div><small>Delivered</small><b>86%</b></div><div><small>In transit</small><b>9%</b></div><div><small>Returned</small><b>5%</b></div></div><div class="mini-graph"><i style="height:75%"></i><i style="height:63%"></i><i style="height:82%"></i><i style="height:55%"></i><i style="height:88%"></i><i style="height:72%"></i><i style="height:94%"></i></div></div></div><div class="showcase-content"><h3>Logistics & Operations Analytics</h3><p>Monitor delivery performance, order status, regional activity and operational bottlenecks.</p><div class="tool-tags"><span>Power BI</span><span>Google Sheets</span><span>Python</span></div><a class="text-link" href="dashboard.html">Explore dashboard →</a></div></article>
+        </div>
+        <div class="showcase-cta"><a class="btn btn-green" href="dashboard.html">Visit the dashboard page <span>→</span></a></div>
+      </div>
+    </section>
 
-            <h3>Get in Touch</h3>
+    <section class="section section-soft" id="portfolio">
+      <div class="container"><div class="section-heading"><span class="eyebrow">Selected work</span><h2>Projects that turn questions into insight</h2><p>A selection of analytical projects spanning prediction, education, time series and digital engagement.</p></div>
+        <div class="portfolio-toolbar" aria-label="Filter portfolio projects"><button class="filter-btn active" data-filter="all">All projects</button><button class="filter-btn" data-filter="machine-learning">Machine learning</button><button class="filter-btn" data-filter="education">Education</button><button class="filter-btn" data-filter="forecasting">Forecasting</button><button class="filter-btn" data-filter="business">Business analytics</button></div>
+        <div class="portfolio-grid">
+          <article class="project-card reveal" data-category="machine-learning"><div class="project-top"><span class="project-category">Machine learning</span><span class="project-symbol">⌂</span></div><div class="project-body"><h3>House Price Prediction</h3><p>Built a machine learning model to predict house prices across a Commercial Centre using Python, Pandas, and Scikit-learn.</p><div class="tool-tags"><span>Python</span><span>Pandas</span><span>Scikit-learn</span><span>Streamlit</span></div></div></article>
+          <article class="project-card reveal" data-category="education"><div class="project-top"><span class="project-category">Education analytics</span><span class="project-symbol">▤</span></div><div class="project-body"><h3>Student Performance Analysis</h3><p>Analysed education data to uncover factors affecting student success. Delivered interactive dashboards to guide school decisions.</p><div class="tool-tags"><span>Statistics</span><span>Regression</span><span>Data visualization</span></div></div></article>
+          <article class="project-card reveal" data-category="forecasting"><div class="project-top"><span class="project-category">Time series forecasting</span><span class="project-symbol">⌁</span></div><div class="project-body"><h3>Forecast Daily Bike Rental Demand</h3><p>Used historical rental patterns, weather data, and temporal features to build a time series forecasting model that predicts daily bike rental demand for urban mobility systems.</p><div class="tool-tags"><span>Python</span><span>Time series</span><span>Forecasting</span></div></div></article>
+          <article class="project-card reveal" data-category="business"><div class="project-top"><span class="project-category">Business intelligence</span><span class="project-symbol">▥</span></div><div class="project-body"><h3>Social Media Engagement Analysis</h3><p>Used post-level engagement data across Facebook, Instagram and Twitter to build an interactive dashboard identifying top-performing content types, optimal posting times and sentiment impact.</p><div class="tool-tags"><span>Analytics</span><span>Dashboard</span><span>Social media</span></div><a class="text-link" href="/social-media-analysis/">View project →</a></div></article>
+        </div>
+      </div>
+    </section>
 
-            <div class="cta">
+    <section class="section" id="founders">
+      <div class="container"><div class="section-heading"><span class="eyebrow">The people behind the insight</span><h2>Meet our team</h2><p>A multidisciplinary team bringing together analytics, engineering, machine learning and business intelligence.</p></div>
+        <div class="team-layout">
+          <div class="team-list">
+            <button class="team-member active" onclick="showMember(0)" aria-pressed="true">Richard Ndiege Otieno<span>Chief Executive Officer & Lead Data Scientist</span></button>
+            <button class="team-member" onclick="showMember(1)" aria-pressed="false">Bwani Christantoz<span>Head of Data Engineering & Analytics</span></button>
+            <button class="team-member" onclick="showMember(2)" aria-pressed="false">Emmanuel Chichole<span>Machine Learning & AI Specialist</span></button>
+            <button class="team-member" onclick="showMember(3)" aria-pressed="false">Alishia<span>Business Intelligence & Visualization Lead</span></button>
+          </div>
+          <div class="team-display">
+            <img id="memberImage" class="team-photo" src="IMG_20250609_121935.jpg" alt="Richard Ndiege Otieno" onerror="this.style.display='none';document.getElementById('memberPlaceholder').style.display='flex'">
+            <div id="memberPlaceholder" class="team-photo-placeholder">👤</div>
+            <h3 id="memberName">Richard Ndiege Otieno</h3><p class="position" id="memberRole">Chief Executive Officer & Lead Data Scientist</p>
+            <p class="team-description" id="memberDescription">With 3+ years in data analytics and machine learning, Richard leads our technical vision and strategic direction.</p>
+            <div class="team-contact"><span>✉ <span id="memberEmail">richard@takwimuhub.co.ke</span></span><span>☎ <span id="memberPhone">+254 759 159 461</span></span><span>in <span id="memberLinkedIn">Richard-Ndiege-Takwimu</span></span></div>
+          </div>
+        </div>
+      </div>
+    </section>
 
-                <p>Email: <strong>info@takwimuhub.co.ke</strong></p>
-                <p>Phone: +254 712 345 678</p>
-                <p>Address: Nairobi, Kenya</p>
-                <p>Business Hours: Mon-Fri, 8AM-5PM EAT</p>
-                <p>Let's transform data into impact together.</p>
+    <section class="section section-soft" id="insights">
+      <div class="container"><div class="section-heading"><span class="eyebrow">Ideas & perspectives</span><h2>Data insights for a changing Africa</h2><p>Use this space to share practical knowledge, research findings and data literacy resources with your audience.</p></div>
+        <div class="insights-grid">
+          <article class="insight-card reveal"><span class="insight-label">Business intelligence</span><h3>Five KPIs every growing business should monitor</h3><p>Explore how a focused set of performance indicators can help teams understand sales, customers and operational efficiency.</p><a class="text-link" href="mailto:info@takwimuhub.co.ke?subject=Data%20insights">Enquire about this topic →</a></article>
+          <article class="insight-card reveal"><span class="insight-label">Predictive analytics</span><h3>How forecasting can support better planning</h3><p>Understand how historical patterns can help organisations anticipate demand, prepare resources and plan ahead.</p><a class="text-link" href="mailto:info@takwimuhub.co.ke?subject=Predictive%20analytics">Discuss with us →</a></article>
+          <article class="insight-card reveal"><span class="insight-label">Data for impact</span><h3>Making monitoring and evaluation more data-driven</h3><p>See how structured data collection, analysis and reporting can strengthen programme learning and accountability.</p><a class="text-link" href="mailto:info@takwimuhub.co.ke?subject=Monitoring%20and%20evaluation">Discuss with us →</a></article>
+        </div>
+      </div>
+    </section>
 
+    <section class="section" id="testimonials">
+      <div class="container"><div class="section-heading"><span class="eyebrow">Client experiences</span><h2>What our clients say</h2><p>Feedback helps demonstrate the value of clear analysis and useful reporting.</p></div>
+        <div class="testimonial-grid">
+          <article class="quote-card reveal"><div class="quote-mark">“</div><p>Takwimu Hub helped us understand our customer behavior through detailed analytics. Our decisions are now fully data-backed.</p><strong>— Grace M., Startup Founder</strong></article>
+          <article class="quote-card reveal"><div class="quote-mark">“</div><p>Their team delivered an agricultural dashboard that changed how we invest. Highly recommended for data consulting in East Africa.</p><strong>— David K., Agribusiness Consultant</strong></article>
+          <article class="quote-card reveal"><div class="quote-mark">“</div><p>The visualizations were easy to understand and presented with clarity. I was impressed by their professionalism.</p><strong>— Prof. M. Otieno, University Partner</strong></article>
+        </div>
+        <p class="form-note" style="text-align:center;margin-top:16px">Please ensure testimonials and attributions are approved by the people quoted before publishing.</p>
+      </div>
+    </section>
+
+    <section class="section section-soft" id="contact">
+      <div class="container"><div class="section-heading"><span class="eyebrow">Start a conversation</span><h2>Let's make your data work harder</h2><p>Tell us about your organisation, your data challenge or the decision you are trying to make.</p></div>
+        <div class="contact-grid">
+          <div class="contact-panel"><h3>Get in touch</h3><p>Let's transform data into impact together.</p>
+            <div class="contact-detail"><small>Email</small><a href="mailto:info@takwimuhub.co.ke">info@takwimuhub.co.ke</a></div>
+            <div class="contact-detail"><small>Phone</small><a href="tel:+254712345678">+254 712 345 678</a></div>
+            <div class="contact-detail"><small>Location</small><span>Nairobi, Kenya</span></div>
+            <div class="contact-detail"><small>Business hours</small><span>Mon–Fri, 8AM–5PM EAT</span></div>
+          </div>
+          
+<div class="contact-form">
+    <h3>Send us a message</h3>
+
+    <form id="contactForm"
+          action="https://formspree.io/f/mqpbayzn"
+          method="POST">
+
+        <div class="form-grid">
+
+            <div class="field">
+                <label for="contactName">Your name</label>
+                <input id="contactName"
+                       name="name"
+                       type="text"
+                       placeholder="Your name"
+                       required>
+            </div>
+
+            <div class="field">
+                <label for="contactEmail">Email address</label>
+                <input id="contactEmail"
+                       name="email"
+                       type="email"
+                       placeholder="you@example.com"
+                       required>
+            </div>
+
+            <div class="field full">
+                <label for="contactSubject">Subject</label>
+                <input id="contactSubject"
+                       name="subject"
+                       type="text"
+                       placeholder="How can we help?"
+                       required>
+            </div>
+
+            <div class="field full">
+                <label for="contactMessage">Your message</label>
+                <textarea id="contactMessage"
+                          name="message"
+                          placeholder="Tell us a little about your project or data challenge..."
+                          required></textarea>
             </div>
 
         </div>
 
-        <div class="contact-form">
+        <input type="text"
+               name="_gotcha"
+               style="display:none">
 
-            <h3>Send us a Message</h3>
+        <input type="hidden"
+               name="_subject"
+               value="New Takwimu Hub Website Enquiry">
 
-            <form id="contactForm">
+        <button type="submit" class="btn btn-green" id="submitBtn">
+            Send Message <span>→</span>
+        </button>
 
-                <input type="text"
-                       placeholder="Your Name"
-                       required>
+        <p id="formStatus" role="status" aria-live="polite"></p>
 
-                <input type="email"
-                       placeholder="Your Email"
-                       required>
+    </form>
+</div>
 
-                <input type="text"
-                       placeholder="Subject"
-                       required>
-
-                <textarea placeholder="Your Message"
-                          rows="5"
-                          required></textarea>
-
-                <button type="submit" class="submit-btn">
-                    Send Message
-                </button>
-
-            </form>
-
+          </div>
         </div>
+      </div>
+    </section>
+  </main>
 
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-about"><div class="footer-brand">Takwimu Hub</div><p>Empowering Africa with Insightful Data Solutions. We turn information into insights that help organisations make better decisions.</p><div class="social-links"><a href="#" aria-label="Facebook">f</a><a href="#" aria-label="Twitter">𝕏</a><a href="#" aria-label="LinkedIn">in</a><a href="#" aria-label="Instagram">ig</a><a href="#" aria-label="YouTube">▶</a></div></div>
+        <div class="footer-col"><h4>Explore</h4><a href="#about">About us</a><a href="#mission-vision">Mission & values</a><a href="#founders">Our team</a><a href="#process">Our process</a></div>
+        <div class="footer-col"><h4>Solutions</h4><a href="services.html#data-analysis">Data analysis</a><a href="services.html#predictive-analytics">Predictive analytics</a><a href="services.html#agriculture">Agriculture intelligence</a><a href="services.html#training">Training</a></div>
+        <div class="footer-col"><h4>Discover</h4><a href="dashboard.html">Dashboard</a><a href="#portfolio">Portfolio</a><a href="/social-media-analysis/">Social media project</a><a href="#contact">Contact</a></div>
+      </div>
+      <div class="footer-bottom"><span>© <span id="currentYear">2026</span> Takwimu Hub. All Rights Reserved.</span><span>Data that drives decisions.</span></div>
     </div>
-</section>
+  </footer>
+  <button id="backToTop" aria-label="Back to top" title="Back to top">↑</button>
 
-<!-- FOOTER -->
-
-<footer>
-
-    <div class="social-links">
-
-        <a href="#">
-            <span class="contact-icon">📘</span> Facebook
-        </a>
-
-        <a href="#">
-            <span class="contact-icon">🐦</span> Twitter
-        </a>
-
-        <a href="#">
-            <span class="contact-icon">💼</span> LinkedIn
-        </a>
-
-        <a href="#">
-            <span class="contact-icon">📸</span> Instagram
-        </a>
-
-        <a href="#">
-            <span class="contact-icon">▶️</span> YouTube
-        </a>
-
-    </div>
-
-    &copy; 2025 Takwimu Hub. All Rights Reserved.
-
-</footer>
-
-<!-- BACK TO TOP BUTTON -->
-
-<button id="backToTop" title="Go to top">↑</button>
-
-<!-- JAVASCRIPT -->
-
-<script>
-
-    // TEAM MEMBERS DATA
-
+  <script>
+    
     const teamMembers = [
-
-        {
-            name: "Richard Ndiege Otieno",
-            role: "Chief Executive Officer & Lead Data Scientist",
-            image: "IMG_20250609_121935.jpg",
-            placeholder: "",
-            description: "With 3+ years in data analytics and machine learning, Richard leads our technical vision and strategic direction.",
-            email: "richard@takwimuhub.co.ke",
-            phone: "+254 759 159 461",
-            linkedin: "Richard-Ndiege-Takwimu"
-        },
-
-        {
-            name: "Bwani Christantoz",
-            role: "Head of Data Engineering & Analytics",
-            image: "",
-            placeholder: "📊",
-            description: "Specialist in building scalable data pipelines and ETL processes. Christantoz ensures our data infrastructure is robust, secure, and optimized for high-performance analytics.",
-            email: "christantoz@takwimuhub.co.ke",
-            phone: "+254 723 456 789",
-            linkedin: "Bwani-Christantoz"
-        },
-
-        {
-            name: "Emmanuel Chichole",
-            role: "Machine Learning & AI Specialist",
-            image: "",
-            placeholder: "🤖",
-            description: "Expert in predictive modeling and deep learning. Emmanuel develops cutting-edge AI solutions that help clients forecast trends and make data-driven decisions with confidence.",
-            email: "emmanuel@takwimuhub.co.ke",
-            phone: "+254 734 567 890",
-            linkedin: "Emmanuel-Chichole"
-        },
-
-        {
-            name: "Alishia",
-            role: "Business Intelligence & Visualization Lead",
-            image: "WhatsApp Image 2026-12-03 at 12.29.35.jpeg",
-            placeholder: "📈",
-            description: "Creative data storyteller turning complex data into actionable insights. Alishia designs intuitive dashboards and reports that empower stakeholders at every level.",
-            email: "alishia@takwimuhub.co.ke",
-            phone: "+254 745 678 901",
-            linkedin: "Alishia-Takwimu"
-        }
-
+      {name:"Richard Ndiege Otieno",role:"Chief Executive Officer & Lead Data Scientist",image:"IMG_20250609_121935.jpg",placeholder:"👤",description:"With 3+ years in data analytics and machine learning, Richard leads our technical vision and strategic direction.",email:"richard@takwimuhub.co.ke",phone:"+254 759 159 461",linkedin:"www.linkedin.com/in/richard-otieno-1997ba246"},
+      {name:"Bwani Christantoz",role:"Head of Data Engineering & Analytics",image:"",placeholder:"📊",description:"Specialist in building scalable data pipelines and ETL processes. Christantoz ensures our data infrastructure is robust, secure, and optimized for high-performance analytics.",email:"christantoz@takwimuhub.co.ke",phone:"+254 723 456 789",linkedin:"Bwani-Christantoz"},
+      {name:"Emmanuel Chichole",role:"Machine Learning & AI Specialist",image:"",placeholder:"🤖",description:"Expert in predictive modeling and deep learning. Emmanuel develops AI solutions that help clients forecast trends and make data-driven decisions with confidence.",email:"emmanuel@takwimuhub.co.ke",phone:"+254 734 567 890",linkedin:"Emmanuel-Chichole"},
+      {name:"Alishia",role:"Business Intelligence & Visualization Lead",image:"WhatsApp Image 2026-12-03 at 12.29.35.jpeg",placeholder:"📈",description:"Creative data storyteller turning complex data into actionable insights. Alishia designs intuitive dashboards and reports that empower stakeholders at every level.",email:"alishia@takwimuhub.co.ke",phone:"+254 745 678 901",linkedin:"Alishia-Takwimu"}
     ];
 
-
-    // DISPLAY SELECTED TEAM MEMBER
-
-    function showMember(index) {
-
-        const member = teamMembers[index];
-
-        const image = document.getElementById("memberImage");
-        const placeholder = document.getElementById("memberPlaceholder");
-
-        document.getElementById("memberName").textContent = member.name;
-
-        document.getElementById("memberRole").textContent = member.role;
-
-        document.getElementById("memberDescription").textContent =
-            member.description;
-
-        document.getElementById("memberEmail").textContent = member.email;
-
-        document.getElementById("memberPhone").textContent = member.phone;
-
-        document.getElementById("memberLinkedIn").textContent =
-            member.linkedin;
-
-
-        // DISPLAY PHOTO OR PLACEHOLDER
-
-        if (member.image) {
-
-            image.src = member.image;
-            image.alt = member.name;
-            image.style.display = "block";
-
-            placeholder.style.display = "none";
-
-            image.onerror = function() {
-                image.style.display = "none";
-                placeholder.textContent = "👤";
-                placeholder.style.display = "flex";
-            };
-
-        } else {
-
-            image.style.display = "none";
-
-            placeholder.textContent = member.placeholder;
-            placeholder.style.display = "flex";
-
-        }
-
-
-        // HIGHLIGHT SELECTED MEMBER
-
-        document.querySelectorAll(".team-member").forEach((button, i) => {
-
-            button.classList.toggle("active", i === index);
-
-            button.setAttribute(
-                "aria-pressed",
-                i === index ? "true" : "false"
-            );
-
-        });
-
+    function showMember(index){
+      const member=teamMembers[index]; if(!member) return;
+      const image=document.getElementById('memberImage');
+      const placeholder=document.getElementById('memberPlaceholder');
+      document.getElementById('memberName').textContent=member.name;
+      document.getElementById('memberRole').textContent=member.role;
+      document.getElementById('memberDescription').textContent=member.description;
+      document.getElementById('memberEmail').textContent=member.email;
+      document.getElementById('memberPhone').textContent=member.phone;
+      document.getElementById('memberLinkedIn').textContent=member.linkedin;
+      if(member.image){
+        image.onerror=()=>{image.style.display='none';placeholder.textContent=member.placeholder||'👤';placeholder.style.display='flex'};
+        image.src=member.image; image.alt=member.name; image.style.display='block'; placeholder.style.display='none';
+      }else{image.style.display='none';placeholder.textContent=member.placeholder||'👤';placeholder.style.display='flex'}
+      document.querySelectorAll('.team-member').forEach((button,i)=>{button.classList.toggle('active',i===index);button.setAttribute('aria-pressed',i===index?'true':'false')});
     }
 
+    // Mobile navigation
+    const menuToggle=document.getElementById('menuToggle');
+    const navLinks=document.getElementById('navLinks');
+    menuToggle.addEventListener('click',()=>{const open=navLinks.classList.toggle('open');menuToggle.setAttribute('aria-expanded',String(open));menuToggle.textContent=open?'✕':'☰'});
+    navLinks.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{navLinks.classList.remove('open');menuToggle.setAttribute('aria-expanded','false');menuToggle.textContent='☰'}));
 
-    // STATISTICS COUNTER ANIMATION
+    // Portfolio category filters
+    document.querySelectorAll('.filter-btn').forEach(button=>button.addEventListener('click',()=>{
+      document.querySelectorAll('.filter-btn').forEach(item=>item.classList.remove('active'));
+      button.classList.add('active'); const filter=button.dataset.filter;
+      document.querySelectorAll('.project-card').forEach(card=>{card.hidden=filter!=='all'&&card.dataset.category!==filter});
+    }));
 
-    function animateCounter(id, start, end, duration) {
+    // Animate impact figures when the section enters view.
+    const statsSection=document.querySelector('.impact-band'); let statsAnimated=false;
+    const statsObserver=new IntersectionObserver(entries=>{if(entries[0].isIntersecting&&!statsAnimated){statsAnimated=true;document.querySelectorAll('[data-count]').forEach(el=>{
+      const target=Number(el.dataset.count);const duration=1100;const start=performance.now();
+      function tick(now){const progress=Math.min((now-start)/duration,1);el.textContent=Math.floor(target*progress);if(progress<1)requestAnimationFrame(tick)}requestAnimationFrame(tick);
+    })}},{threshold:.25});
+    if(statsSection)statsObserver.observe(statsSection);
 
-        let obj = document.getElementById(id);
-        let startTime = null;
+    // Subtle reveal effects; content remains visible if IntersectionObserver is unavailable.
+    if('IntersectionObserver' in window){const revealObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('in-view');revealObserver.unobserve(entry.target)}}),{threshold:.12});document.querySelectorAll('.reveal').forEach(el=>revealObserver.observe(el))}else{document.querySelectorAll('.reveal').forEach(el=>el.classList.add('in-view'))}
 
-        function animation(currentTime) {
-
-            if (startTime === null) {
-                startTime = currentTime;
-            }
-
-            let timeElapsed = currentTime - startTime;
-
-            let progress = Math.min(timeElapsed / duration, 1);
-
-            let value = Math.floor(
-                progress * (end - start) + start
-            );
-
-            obj.textContent = value;
-
-            if (progress < 1) {
-                requestAnimationFrame(animation);
-            }
-
-        }
-
-        requestAnimationFrame(animation);
-
-    }
-
-
-    // INITIALIZE COUNTERS WHEN PAGE LOADS
-
-    window.addEventListener('load', function() {
-
-        animateCounter('projectCount', 0, 15, 2000);
-
-        animateCounter('clientCount', 0, 10, 2000);
-
-        animateCounter('experienceCount', 0, 3, 2000);
-
-        animateCounter('teamCount', 0, 4, 2000);
-
-    });
-
-
-    // BACK TO TOP BUTTON
-
-    const backToTopButton = document.getElementById('backToTop');
-
-    window.addEventListener('scroll', function() {
-
-        if (window.pageYOffset > 300) {
-
-            backToTopButton.style.display = 'block';
-
-        } else {
-
-            backToTopButton.style.display = 'none';
-
-        }
-
-    });
-
-    backToTopButton.addEventListener('click', function() {
-
-        window.scrollTo({
-            top: 0,
-            behavior: 'smooth'
-        });
-
-    });
-
-
-    // CONTACT FORM SUBMISSION
-
-    document.getElementById('contactForm').addEventListener('submit', function(e) {
-
-        e.preventDefault();
-
-        alert('Thank you for your message! We will get back to you soon.');
-
-        this.reset();
-
-    });
-
+    // Back to top
+    const backToTop=document.getElementById('backToTop');
+    window.addEventListener('scroll',()=>backToTop.classList.toggle('visible',window.scrollY>450));
+    backToTop.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
 
     
-// SMOOTH SCROLLING FOR NAVIGATION LINKS
+// TAKWIMU HUB CONTACT FORM - FORMSPREE
 
-document.querySelectorAll('nav a').forEach(anchor => {
+const contactForm = document.getElementById("contactForm");
+const submitBtn = document.getElementById("submitBtn");
+const formStatus = document.getElementById("formStatus");
 
-    anchor.addEventListener('click', function(e) {
+contactForm.addEventListener("submit", async function(event) {
 
-        const targetId = this.getAttribute('href');
+    event.preventDefault();
 
-        if (targetId.startsWith('#')) {
+    // Prevent multiple submissions
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Sending...";
 
-            e.preventDefault();
+    formStatus.textContent = "Please wait while we send your message.";
+    formStatus.style.color = "#66736b";
 
-            const targetElement = document.querySelector(targetId);
+    const formData = new FormData(contactForm);
 
-            if (targetElement) {
+    try {
 
-                window.scrollTo({
-
-                    top: targetElement.offsetTop - 80,
-
-                    behavior: 'smooth'
-
-                });
-
+        const response = await fetch(contactForm.action, {
+            method: "POST",
+            body: formData,
+            headers: {
+                "Accept": "application/json"
             }
+        });
 
+        if (response.ok) {
+
+            // Successful submission
+            formStatus.textContent =
+                "Thank you! Your message has been sent successfully. We will get back to you.";
+
+            formStatus.style.color = "#2e7d32";
+
+            contactForm.reset();
+
+        } else {
+
+            // Formspree returned an error
+            const result = await response.json();
+
+            formStatus.textContent =
+                result.errors
+                    ? result.errors.map(error => error.message).join(", ")
+                    : "Something went wrong. Please try again.";
+
+            formStatus.style.color = "#c62828";
         }
 
-    });
+    } catch (error) {
+
+        formStatus.textContent =
+            "Unable to send your message. Please check your internet connection and try again.";
+
+        formStatus.style.color = "#c62828";
+
+    } finally {
+
+        // Restore the button
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = 'Send Message <span>→</span>';
+
+    }
 
 });
-
-    
-</script>
-
+    document.getElementById('currentYear').textContent=new Date().getFullYear();
+  </script>
 </body>
 </html>
