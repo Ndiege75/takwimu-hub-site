@@ -1110,12 +1110,18 @@ function thGetAnswer(question) {
         q.includes("analytics")) {
         return "We can help with data collection, cleaning, analysis, interpretation and reporting to turn raw data into useful insights.";
     }
+  if (q.includes("where are you") || q.includes("location")) {
 
+        return "Takwimu Hub is based in Kenya. Please use our contact form to discuss your project.";
+    }
     if (q.includes("ngo") || q.includes("impact") ||
         q.includes("monitoring") || q.includes("evaluation")) {
         return "We support data-driven programme monitoring, evaluation, reporting and performance measurement for organisations and development projects.";
     }
+  if (q.includes("takwimu mean") || q.includes("meaning of takwimu")) {
 
+        return "Takwimu is a Swahili word associated with statistics and numerical information. It reflects our focus on data and evidence-based decisions.";
+    }
     if (q.includes("price") || q.includes("cost") ||
         q.includes("charge") || q.includes("quotation")) {
         return "Project costs depend on the type of service, data requirements and project scope. Please contact us with your requirements so we can discuss a suitable quotation.";
